@@ -1,6 +1,35 @@
-# Lab 6 Week 2 · 双目检测和抓取 Action
+# Lab 6 · 双目定位与抓取
 
-使用你原来那套双目检测。左右相机和两个 AprilTag 节点仍由 `stereo_lab2.launch.py` 启动。同一个 launch 现在也启动 `/pick_place_cube`。驱动使用实验台已有的 UFACTORY Lite 6 `xarm_ros2`。打开 launch 不会启动抓取，抓取在收到 Action Goal 后运行。
+| 用途 | ROS 2 包 | 启动文件 |
+|---|---|---|
+| 单独定位方块 | `my_package` | [stereo_only.launch.py](src/my_package/launch/stereo_only.launch.py) |
+| 定位并提供抓取服务 | `lab6_pick_place` | [stereo_lab2.launch.py](src/lab6_pick_place/launch/stereo_lab2.launch.py) |
+
+## 单独验证双目定位
+
+从仓库根目录进入 Lab 6。先编译并查看启动参数。这一步不会打开相机。
+
+```bash
+cd lab/lab6
+source /opt/ros/humble/setup.bash
+colcon build --packages-up-to my_package
+source install/setup.bash
+ros2 launch my_package stereo_only.launch.py --show-args
+```
+
+独立入口会启动左右相机、两路图像校正、两路 AprilTag 检测和一个 `cube_detector` 定位节点。它不启动机械臂驱动或抓取服务。相机默认使用 `/dev/video0` 和 `/dev/video2`，可用 `left_device` 和 `right_device` 修改。随包安装的 `ost_left.yaml`、`ost_right.yaml` 对应原实验的两台相机，换相机时用 `left_yaml` 和 `right_yaml` 指定各自的单目标定文件。
+
+两份 AprilTag 参数文件需要按现场配置提供。默认从 `~/Desktop` 读取 `apriltag_left_params.yaml` 和 `apriltag_right_params.yaml`。两份文件的节点名分别为 `apriltag_left`、`apriltag_right`，同一张 ID 1 标签的 TF 子坐标系分别为 `tag_left`、`tag_right`。如文件位于其他目录，启动相机时可显式指定路径。
+
+```bash
+ros2 launch my_package stereo_only.launch.py \
+  left_tag_params:=/path/to/apriltag_left_params.yaml \
+  right_tag_params:=/path/to/apriltag_right_params.yaml
+```
+
+## 双目定位与抓取 Action
+
+以下步骤使用 `lab6_pick_place`，从仓库根目录开始。该入口同时提供 `/pick_place_cube`，对接实验台上的 UFACTORY Lite 6 驱动 `xarm_ros2`。
 
 ## 1. 编译和检查接口
 

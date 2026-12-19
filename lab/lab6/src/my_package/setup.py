@@ -1,8 +1,6 @@
 import os
 from glob import glob
 from setuptools import find_packages, setup
-import os
-from glob import glob
 
 package_name = 'my_package'
 
@@ -21,6 +19,8 @@ setup(
 
     (os.path.join('share', package_name, 'config'),
         glob('config/*.yaml')),
+    (os.path.join('share', package_name, 'calibrationdata'),
+        ['calibrationdata/ost_left.yaml', 'calibrationdata/ost_right.yaml']),
         ],
     install_requires=['setuptools'],
     zip_safe=True,

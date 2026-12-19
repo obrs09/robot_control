@@ -28,6 +28,7 @@
   <exec_depend>v4l2_camera</exec_depend>
   <exec_depend>image_proc</exec_depend>
   <exec_depend>apriltag_ros</exec_depend>
+  <exec_depend>cube_detector</exec_depend>
   <exec_depend>create_msgs</exec_depend>
   <exec_depend>ament_index_python</exec_depend>
   <exec_depend>teleop_twist_keyboard</exec_depend>
