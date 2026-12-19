@@ -1,0 +1,22 @@
+vision_pose_estimator:
+  ros__parameters:
+    # Fixed world O: start position of robot at calibration/initialization.
+    world_frame: "vision_world"
+    camera_frame: "camera"     # camera OPTICAL frame in AprilTag TF
+    tag_frame: "1"            # exact tag child_frame_id currently reported
+    estimated_robot_frame: "vision_base_link"
+
+    # Latest Part 1 provisional camera calibration ^R T_C.
+    # Translation in metres; quaternion in xyzw order.
+    camera_translation: [-0.016502, -0.045506, 0.216786]
+    camera_quaternion: [-0.508030, 0.463027, -0.507030, 0.520031]
+
+    # Fixed ^O T_M: valid ONLY if world origin O is at robot's initial
+    # base pose, and tag is 1 m forward, 0 m left, 0.11 m above robot.
+    # Tag upright, facing the robot, PnP AprilTag frame convention.
+    tag_translation: [1.0, 0.0, 0.11]
+    tag_quaternion: [0.5, -0.5, -0.5, 0.5]
+
+    publish_rate_hz: 10.0
+    max_tag_age_sec: 0.5
+    publish_visualization_tf: true

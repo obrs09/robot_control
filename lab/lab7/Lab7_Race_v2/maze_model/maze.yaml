@@ -1,0 +1,130 @@
+# Photo-based geometry for Lab 7. Distances in the layout below count stud pitches.
+# The axis names and boundary order preserve shared corners when an estimate changes.
+name: Lab 7 photographed maze
+frame:
+  origin: Center of the vehicle at the X on the sketch (nominal initial placement)
+  x_direction: Right on the sketch
+  y_direction: Up on the sketch
+  initial_yaw_deg: 90
+scale:
+  stud_pitch_m: 0.042
+  photo_pitch_range_m: [0.038, 0.046]
+  nominal_lane_width_studs: 12
+  wall_thickness_studs: 2
+  basis: Ruler against the blue start-end wall, cross-checked against brick repeats. Approximate.
+  lane_width_basis: The yellow crosspiece spans approximately 12 pitches between the side walls. The field observer describes all roads as similar in width.
+  # "widths" below means a multiple of the common clear road width, measured from a fixed axis.
+# Fixed metric station lines follow the operator's tape measurements.
+# A positive map y points away from X. Keep the road width independent of segment lengths.
+axes_studs:
+  x:
+    west_center: {m: -2.77}
+    west: {from: west_center, widths: -0.5}
+    west_lane_east: {from: west_center, widths: 0.5}
+    a_bay_east: {m: -2.10}
+    b_bay_west: {m: -0.76}
+    start_center: 0
+    b_neck_west: {from: start_center, widths: -0.5}
+    b_neck_east: {from: start_center, widths: 0.5}
+    start_west: {from: start_center, widths: -0.5}
+    start_east: {from: start_center, widths: 0.5}
+    c_bay_east: {m: 0.95}
+  y:
+    start_south: {m: -0.27}  # Estimated clearance to the rear blue wall at X
+    a_center: {m: -0.55}
+    a_south: {from: a_center, widths: -0.5}
+    a_table_south: {from: a_center, widths: 0.5}
+    main_center: {m: 1.25}
+    main_south: {from: main_center, widths: -0.5}
+    main_north: {from: main_center, widths: 0.5}
+    c_center: {m: 1.93}
+    c_south: {from: c_center, widths: -0.5}
+    c_north: {from: c_center, widths: 0.5}
+    b_center: {m: 3.01}
+    b_bay_south: {from: b_center, widths: -0.5}
+    b_north: {from: b_center, widths: 0.5}
+
+# Listed counterclockwise along the inner face. The walkable floor is on the left.
+# A material change is a fraction along the edge, followed by the wall colour.
+# Brick colours identify photographed wall sections. Individual brick layouts are approximate.
+perimeter:
+  - {id: start_back,       from: [start_west, start_south],    bands: [[1, blue]]}
+  - {id: start_east_wall,  from: [start_east, start_south],    bands: [[0.66, blue], [1, red]]}
+  - {id: c_south_wall,     from: [start_east, c_south],        bands: [[1, red]]}
+  - {id: c_end,            from: [c_bay_east, c_south],        bands: [[1, red]]}
+  - {id: c_north_wall,     from: [c_bay_east, c_north],        bands: [[1, red]]}
+  - {id: b_east_wall,      from: [b_neck_east, c_north],       bands: [[1, red]]}
+  - {id: b_back,           from: [b_neck_east, b_north],       bands: [[0.61, red], [0.73, green], [0.84, blue], [1, green]]}
+  - {id: b_west_end,       from: [b_bay_west, b_north],        bands: [[0.54, red], [1, green]]}
+  - {id: b_loading_edge,   from: [b_bay_west, b_bay_south],    bands: [[1, green]]}
+  - {id: b_neck_wall,      from: [b_neck_west, b_bay_south],   bands: [[1, green]]}
+  - {id: main_north_wall,  from: [b_neck_west, main_north],    bands: [[1, green]]}
+  - {id: west_outer,       from: [west, main_north],           bands: [[0.20, green], [0.26, blue], [0.32, yellow], [0.39, blue], [0.68, yellow], [0.78, red], [1, yellow]]}
+  - {id: a_back,           from: [west, a_south],              bands: [[1, yellow]]}
+  - {id: a_end,            from: [a_bay_east, a_south],        bands: [[1, yellow]]}
+  - {id: a_loading_edge,   from: [a_bay_east, a_table_south],  bands: [[1, yellow]]}
+  - {id: a_west_side,      from: [west_lane_east, a_table_south], bands: [[0.34, yellow], [1, blue]]}
+  - {id: main_south_wall,  from: [west_lane_east, main_south], bands: [[1, blue]]}
+  - {id: start_west_wall,  from: [start_west, main_south],     bands: [[1, blue]]}
+
+start_xy_studs: [0, 0]
+finish_zone_mark:
+  y_studs: 10
+  from_x: start_west
+  to_x: start_east
+  surface: Floor tape
+  position_quality: Estimated from the blue entry photograph
+
+# at is the fraction from the specified wall's first corner to its next corner.
+# Wall association comes from the hand sketch. The exact centre offsets are estimated.
+tags:
+  - {id: 1, wall: west_outer,       at: 0.145, wall_side: West edge at the main aisle}
+  - {id: 2, wall: start_east_wall,  at: 0.90,  wall_side: West-facing red wall immediately before the C recess}
+  - {id: 3, wall: b_back,           at: 0.27,  wall_side: North end wall of the B pocket}
+  - {id: 4, wall: main_north_wall,  at: 0.89,  wall_side: North side of the main aisle near the west turn}
+  - {id: 5, wall: start_back,       at: 0.50,  wall_side: Rear wall behind the starting vehicle}
+  - {id: 6, wall: a_back,           at: 0.24,  wall_side: South wall at the yellow A bay}
+  # Wall fractions approximate the tag centres shown in the sketch.
+tag_artwork:
+  family_for_render: tag36h11
+  nominal_black_square_m: 0.136
+  nominal_center_height_m: 0.155
+  field_print_size_confirmed: false
+  surveyed_center_heights_m: null
+  surveyed_print_rotations_deg: null
+
+# Table bounds are diagrammatic work areas. Camera order has no left/right assignment.
+# Outlet points are estimated floor projections. They do not define a base-frame arm TCP.
+stations:
+  A:
+    ip_from_sketch: 198.51.100.23
+    work_area_m: [-2.48, -0.28, -0.29, 0.95]
+    arm_m: [-2.00, 0.18]
+    camera_m: [[-2.28, 0.79], [-1.96, 0.79]]
+    inlet_m: [-2.42, -0.20]
+    outlet_m: [-2.42, -0.55]
+    chute_wall: a_loading_edge
+  B:
+    ip_from_sketch: 198.51.100.21
+    work_area_m: [-2.35, 1.56, -0.28, 2.72]
+    arm_m: [-0.83, 2.28]
+    camera_m: [[-0.76, 1.67], [-0.45, 1.67]]
+    inlet_m: [-0.45, 2.65]
+    outlet_m: [-0.45, 3.01]
+    chute_wall: b_loading_edge
+  C:
+    ip_from_sketch: 198.51.100.22
+    work_area_m: [0.29, -0.21, 0.94, 1.63]
+    arm_m: [0.68, 1.29]
+    camera_m: [[0.40, 0.99], [0.40, 0.69]]
+    inlet_m: [0.65, 1.57]
+    outlet_m: [0.65, 1.93]
+    chute_wall: c_south_wall
+
+visual_dimensions_m:
+  low_wall_height: 0.145
+  raised_tag_wall_height: 0.27
+  bench_height: 0.72
+  chute_outlet_height: 0.18
+  chute_diameter: 0.105
+# These heights and tube profiles are illustrative.

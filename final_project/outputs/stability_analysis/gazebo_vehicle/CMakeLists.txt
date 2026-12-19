@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.16)
+project(vehicle_dynamics_pilot)
+find_package(ignition-gazebo6 REQUIRED)
+add_executable(vehicle_runner vehicle_runner.cc)
+target_link_libraries(vehicle_runner ignition-gazebo6::ignition-gazebo6)
+target_compile_features(vehicle_runner PRIVATE cxx_std_17)
+
+add_executable(animation_runner animation_runner.cc)
+target_link_libraries(animation_runner ignition-gazebo6::ignition-gazebo6)
+target_compile_features(animation_runner PRIVATE cxx_std_17)

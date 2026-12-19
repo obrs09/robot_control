@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+find_chip() {
+    for chip in /sys/class/pwm/pwmchip*; do
+        case "$(readlink -f "$chip")" in
+            *fe20c000.pwm/pwm/pwmchip*) printf '%s\n' "$chip"; return 0 ;;
+        esac
+    done
+    return 1
+}
+chip=$(find_chip) || {
+    /usr/bin/dtoverlay pwm-2chan pin=12 func=4 pin2=13 func2=4
+    for attempt in 1 2 3 4 5; do
+        if chip=$(find_chip); then break; fi
+        sleep 0.2
+    done
+}
+test -n "$chip"
+for n in 0 1; do
+    channel="$chip/pwm$n"
+    if [ ! -d "$channel" ]; then echo "$n" > "$chip/export"; fi
+    for attempt in 1 2 3 4 5; do
+        [ -f "$channel/duty_cycle" ] && break
+        sleep 0.1
+    done
+    if [ "$(cat "$channel/enable")" = 1 ]; then echo 0 > "$channel/enable"; fi
+    if [ "$(cat "$channel/duty_cycle")" != 0 ]; then echo 0 > "$channel/duty_cycle"; fi
+    echo 20000000 > "$channel/period"
+    chgrp dialout "$channel/enable" "$channel/duty_cycle"
+    chmod g+w "$channel/enable" "$channel/duty_cycle"
+done

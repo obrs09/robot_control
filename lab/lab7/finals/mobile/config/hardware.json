@@ -1,0 +1,19 @@
+{
+  "host": "pi@198.51.100.24",
+  "ros_setup": "/home/pi/.lab5_bot_maze.env",
+  "domain": 0,
+  "video_device": "/dev/video0",
+  "camera_frame": "camera",
+  "base_from_camera": [-0.0327929,-0.0419816,0.158678,-0.565954,0.492584,-0.456448,0.478238],
+  "optical_yaw_trim_deg": -4.1,
+  "range_scale": {"3":0.903,"4":0.85,"6":0.77},
+  "odom":"/odom", "bumper":"/bumper", "cmd":"/cmd_vel", "estop":"/lab7/estop",
+  "radius":0.167, "max_v":0.16, "max_w":0.56, "turn_floor":0.205,
+  "yaw_gain":1.0, "distance_gain":1.0,
+  "data_timeout":0.36, "link_timeout":0.8,
+  "ir_angles":[78,45,13,-13,-45,-78],
+  "ir_baseline":[6,3,4,0,3,4],
+  "ir_gain":[1,1,1,1,1,1],
+  "ir_peak":1450, "ir_decay":0.019,
+  "dock_tolerance":0.018, "line_margin":0.035
+}

@@ -1,0 +1,14 @@
+vel_mux:
+  ros__parameters:
+    source_topics:
+      - /obstacle_avoidance/cmd_vel
+      - /feedback/cmd_vel
+      - /teleop/cmd_vel
+    source_priorities: [100, 10, 50]
+    source_timeouts_ms: [250, 400, 700]
+    publish_rate_hz: 20.0
+    require_avoidance_heartbeat: true
+    heartbeat_timeout_ms: 600
+    max_forward_speed_m_s: 0.2
+    max_turn_speed_rad_s: 0.6
+    allow_reverse: false

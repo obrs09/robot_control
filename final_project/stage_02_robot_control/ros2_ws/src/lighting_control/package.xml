@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>lighting_control</name><version>0.1.0</version><description>Stage 2 teleoperation, command timeout and mast commands.</description>
+  <maintainer email="student@example.com">Shuaizhou Wang</maintainer><license>MIT</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>action_msgs</exec_depend>
+  <test_depend>nav_msgs</test_depend><test_depend>tf2_msgs</test_depend><test_depend>controller_manager_msgs</test_depend>
+  <exec_depend>rclpy</exec_depend><exec_depend>geometry_msgs</exec_depend><exec_depend>sensor_msgs</exec_depend><exec_depend>trajectory_msgs</exec_depend><exec_depend>control_msgs</exec_depend><exec_depend>std_msgs</exec_depend><exec_depend>std_srvs</exec_depend><exec_depend>ament_index_python</exec_depend><exec_depend>python3-yaml</exec_depend><exec_depend>lighting_description</exec_depend>
+  <exec_depend>gz_ros2_control</exec_depend><exec_depend>diff_drive_controller</exec_depend><exec_depend>joint_trajectory_controller</exec_depend><exec_depend>joint_state_broadcaster</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

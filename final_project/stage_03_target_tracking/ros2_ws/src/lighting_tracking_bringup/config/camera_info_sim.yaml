@@ -1,0 +1,56 @@
+# Derived from the ideal simulator; not a measured hardware calibration.
+camera_name: lighting_sim_camera
+image_width: 640
+image_height: 480
+distortion_model: plumb_bob
+camera_matrix:
+  rows: 3
+  cols: 3
+  data:
+  - 552.4670324537112
+  - 0.0
+  - 320.0
+  - 0.0
+  - 552.4670324537112
+  - 240.0
+  - 0.0
+  - 0.0
+  - 1.0
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data:
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+projection_matrix:
+  rows: 3
+  cols: 4
+  data:
+  - 552.4670324537112
+  - 0.0
+  - 320.0
+  - 0.0
+  - 0.0
+  - 552.4670324537112
+  - 240.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0

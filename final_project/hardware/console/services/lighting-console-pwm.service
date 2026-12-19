@@ -1,0 +1,12 @@
+[Unit]
+Description=Prepare BCM12 and BCM13 hardware PWM for the light gimbal
+After=systemd-modules-load.service
+Before=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/lighting-console-pwm
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

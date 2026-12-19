@@ -1,0 +1,21 @@
+[Unit]
+Description=Mobile lighting robot LAN console
+StartLimitIntervalSec=60
+StartLimitBurst=6
+
+[Service]
+WorkingDirectory=%h/.local/share/lighting-console
+Environment=PYTHONPATH=%h/.local/share/lighting-console/deps/usr/lib/python3/dist-packages
+Environment=LD_LIBRARY_PATH=%h/.local/share/lighting-console/deps/usr/lib/aarch64-linux-gnu
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=OMP_NUM_THREADS=1
+ExecStart=/usr/bin/python3 -u %h/.local/share/lighting-console/server.py
+ExecStopPost=/usr/bin/python3 %h/.local/share/lighting-console/park.py
+Restart=on-failure
+RestartSec=2
+KillMode=mixed
+TimeoutStopSec=12
+UMask=0077
+
+[Install]
+WantedBy=default.target

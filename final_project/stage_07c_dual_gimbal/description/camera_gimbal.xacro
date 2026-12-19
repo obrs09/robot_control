@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="chassis_rgbd" default="false"/>
+  <xacro:arg name="chassis_imager_config" default="../../stage_07a_base_camera/config/base_camera.yaml"/>
+  <xacro:property name="with_depth" value="${'$(arg chassis_rgbd)' == 'true'}"/>
+  <xacro:include filename="$(find lighting_lidar)/urdf/lidar.xacro"/>
+  <xacro:property name="gimbal" value="${xacro.load_yaml('../config/camera_gimbal.yaml')}"/>
+  <xacro:property name="mount" value="${gimbal['mount']}"/>
+  <xacro:property name="imager" value="${xacro.load_yaml('$(arg chassis_imager_config)')['camera']}"/>
+  <xacro:macro name="camera_axis" params="name parent child axis">
+    <joint name="${name}" type="revolute">
+      <parent link="${parent}"/><child link="${child}"/><axis xyz="${axis}"/>
+      <limit lower="${gimbal[name]['lower']}" upper="${gimbal[name]['upper']}" effort="2" velocity="${gimbal[name]['speed']}"/>
+    </joint>
+  </xacro:macro>
+  <link name="base_camera_pivot">
+    <xacro:box_inertial mass="0.06" x="0.035" y="0.035" z="0.19" xyz="0 0 -0.095"/>
+    <visual><origin xyz="0 0 -0.105"/><geometry><cylinder radius="0.017" length="0.17"/></geometry>
+      <material name="camera_stand"><color rgba="0.20 0.32 0.36 1"/></material></visual>
+  </link>
+  <joint name="base_camera_pedestal" type="fixed">
+    <parent link="base_link"/><child link="base_camera_pivot"/><origin xyz="${mount[0]} ${mount[1]} ${mount[2]}"/>
+  </joint>
+  <link name="base_camera_yaw_link">
+    <xacro:box_inertial mass="0.035" x="0.06" y="0.07" z="0.04" xyz="0 0 -0.025"/>
+    <visual><origin xyz="0 0 -0.027"/><geometry><cylinder radius="0.042" length="0.025"/></geometry>
+      <material name="camera_gimbal_teal"><color rgba="0.03 0.60 0.50 1"/></material></visual>
+  </link>
+  <xacro:camera_axis name="camera_pan_joint" parent="base_camera_pivot" child="base_camera_yaw_link" axis="0 0 1"/>
+  <link name="base_camera_link">
+    <xacro:box_inertial mass="0.045" x="0.06" y="0.06" z="0.04" xyz="-0.033 0 0"/>
+    <visual><origin xyz="-0.033 0 0"/><geometry><box size="0.06 0.06 0.04"/></geometry>
+      <material name="camera_case"><color rgba="0.06 0.15 0.17 1"/></material></visual>
+  </link>
+  <xacro:camera_axis name="camera_tilt_joint" parent="base_camera_yaw_link" child="base_camera_link" axis="0 -1 0"/>
+  <link name="base_camera_optical_frame"/>
+  <joint name="base_camera_optical_joint" type="fixed">
+    <parent link="base_camera_link"/><child link="base_camera_optical_frame"/><origin rpy="${-pi/2} 0 ${-pi/2}"/>
+  </joint>
+  <xacro:lidar_self_visual link="base_camera_pivot"/>
+  <xacro:lidar_self_visual link="base_camera_yaw_link"/>
+  <xacro:lidar_self_visual link="base_camera_link"/>
+  <gazebo reference="base_camera_link">
+    <sensor name="chassis_gimbal_camera" type="${'rgbd_camera' if with_depth else 'camera'}">
+      <always_on>true</always_on><update_rate>${imager['rate']}</update_rate><topic>${'/person_rgbd' if with_depth else '/base_camera/image_raw'}</topic>
+      <camera><horizontal_fov>${imager['horizontal_fov']}</horizontal_fov>
+        <xacro:if value="${with_depth}"><optical_frame_id>base_camera_optical_frame</optical_frame_id></xacro:if>
+        <image><width>${imager['width']}</width><height>${imager['height']}</height><format>R8G8B8</format></image>
+        <clip><near>0.05</near><far>30</far></clip>
+      </camera>
+    </sensor>
+  </gazebo>
+</robot>

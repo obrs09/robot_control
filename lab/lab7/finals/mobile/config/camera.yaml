@@ -1,0 +1,23 @@
+# Source: IMG_20261114_122352.jpg, "ost.txt", oST 5.0, 1280 x 720.
+image_width: 1280
+image_height: 720
+camera_name: narrow_stereo
+distortion_model: plumb_bob
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [1618.786839, 0.0, 676.569910, 0.0, 1621.972899, 313.118342, 0.0, 0.0, 1.0]
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [-0.082710, 0.507176, 0.013155, -0.001084, 0.0]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0,
+         0.0, 1.0, 0.0,
+         0.0, 0.0, 1.0]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [1637.300415, 0.0, 673.812810, 0.0, 0.0, 1637.035889, 319.256040, 0.0, 0.0, 0.0, 1.0, 0.0]

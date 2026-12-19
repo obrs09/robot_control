@@ -1,0 +1,21 @@
+lab5_odom_trial_controller:
+  ros__parameters:
+    enable_motion: false
+    max_legs: 1
+    stop_before_final_turn: false
+    max_runtime_s: 60.0
+    max_leg_runtime_s: 75.0
+    odom_timeout_s: 0.60
+    bumper_timeout_s: 0.75
+    max_linear_speed: 0.07
+    max_angular_speed: 0.25
+    linear_gain: 0.55
+    heading_gain: 1.7
+    turn_gain: 1.1
+    position_tolerance_m: 0.055
+    angle_tolerance_rad: 0.09
+    turn_recenter_distance_m: 0.12
+    max_cross_track_m: 0.40
+    require_tag_checkpoints: true
+    min_tag_observations: 3
+    max_detection_age_s: 1.0

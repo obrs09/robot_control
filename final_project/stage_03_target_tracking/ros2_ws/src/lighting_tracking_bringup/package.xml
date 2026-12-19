@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>lighting_tracking_bringup</name><version>0.1.0</version>
+  <description>Stage 3 simulation fixtures and composed perception launch.</description>
+  <maintainer email="student@example.invalid">Shuaizhou Wang</maintainer><license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>lighting_bringup</exec_depend><exec_depend>lighting_camera</exec_depend>
+  <exec_depend>lighting_tag_perception</exec_depend><exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-yaml</exec_depend><exec_depend>rviz2</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>
+

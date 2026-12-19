@@ -1,0 +1,16 @@
+obstacle_avoidance:
+  ros__parameters:
+    bumper_topic: /bumper
+    turn_speed: 0.35
+    slow_speed: 0.06
+    turn_seconds: 0.8
+    max_turn_seconds: 3.0
+    creep_seconds: 0.35
+    sensor_timeout_sec: 2.0
+    use_light_flags: true
+    use_raw_threshold: false
+    light_on_threshold: 250
+    light_off_threshold: 160
+    trigger_samples: 2
+    release_samples: 3
+    use_bumper_backup: true

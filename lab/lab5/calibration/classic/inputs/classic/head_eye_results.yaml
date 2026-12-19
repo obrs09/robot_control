@@ -1,0 +1,8 @@
+head_eye_calibration:
+  ros__parameters:
+    robot_frame: "base_link"
+    camera_frame: "camera"
+    tag_frame: "1"
+    translation_xyz: [-0.14390177, -0.07353511, 0.16108560]
+    rotation_xyzw: [-0.544624694, 0.537020104, -0.476460505, 0.433565148]
+    rotation_matrix_row_major: [-0.03081041, -0.17179548, 0.98465072, -0.99810216, -0.04726134, -0.03947717, 0.05331791, -0.98399831, -0.17001330]

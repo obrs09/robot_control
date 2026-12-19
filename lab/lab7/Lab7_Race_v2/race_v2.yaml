@@ -1,0 +1,12 @@
+# The operator's route, checkpoints, hardware and measured station poses are inherited.
+base_route: my_route.yaml
+mobile:
+  max_linear_m_s: 0.12
+  max_angular_rad_s: 0.60
+  corner_cut_m: 0.0       # maximum trim on either side; reduced automatically near walls
+arm_defaults:
+  travel_speed_mm_s: 75.0
+  park_between_drops: false
+stations:
+  a:
+    stage_until_docked: true

@@ -1,0 +1,22 @@
+# Lab 5 Part 2 — actual tags verified by user photos.
+# The black AprilTag detection-square edge is 0.136 m (136 mm),
+# NOT the 200 mm text printed on the paper or the paper width.
+apriltag:
+  ros__parameters:
+    image_transport: raw
+    family: 36h11
+    size: 0.136
+    profile: false
+    max_hamming: 0
+    detector:
+      threads: 1
+      decimate: 2.0
+      blur: 0.0
+      refine: true
+      sharpening: 0.25
+      debug: false
+    pose_estimation_method: pnp
+    tag:
+      ids: [1, 2]
+      frames: ['1', '2']
+      sizes: [0.136, 0.136]

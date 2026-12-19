@@ -1,0 +1,69 @@
+# Initial assumption: world frame 'maze' starts at the robot's starting pose;
+# +X towards upright Tag ID 1, +Y robot left, +Z up.
+# Tag ID 1 must face along world -X and be at (3.10, 0, 0.01) m.
+# Do not use this map for other tags or walls without measurements.
+lab5_vision_localizer:
+  ros__parameters:
+    camera_frame: camera
+    tag_frame: '1'
+    world_frame: maze
+    # The maze origin is at the INITIAL robot center. Tag center = 7 cm
+    # above ground, robot center = 6 cm above ground => 1 cm relative.
+    # Verify base_link origin on your robot before enabling motion.
+    tag_xyz: [3.10, 0.0, 0.01]
+    # PROVISIONAL single-pose calibration from Part 1.  The old Part 1
+    # marker height (+11 cm) may describe a DIFFERENT tag placement.
+    # This calibration does NOT change merely because the MAZE marker is
+    # mounted at +1 cm above robot center. See README and validate frames.
+    # Do not arm before /vision/pose agrees with tape/odometry check.
+    camera_xyz: [-0.016502, -0.045506, 0.216786]
+    camera_quat_xyzw: [-0.508030, 0.463027, -0.507030, 0.520031]
+    max_detection_age_sec: 1.5
+    min_detection_age_sec: -0.15
+    # Fail closed if reconstructed robot height disagrees with the maze plane.
+    expected_robot_z_m: 0.0
+    max_robot_z_error_m: 0.05
+
+lab5_goal1:
+  ros__parameters:
+    tag_world_x_m: 3.10
+    tag_world_y_m: 0.0
+    robot_radius_m: 0.18  # MEASURE actual Create 2 radius / effective footprint
+    front_clearance_m: 0.15  # from FRONT EDGE to tag wall, NOT robot center
+    goal_left_m: 0.10
+    seek_limit_m: 2.10  # maximum initial odom-only travel from start
+    position_tolerance_m: 0.04
+    angle_tolerance_rad: 0.07
+    max_linear_m_s: 0.08
+    max_angular_rad_s: 0.28
+    max_turn_rad_s: 0.24
+    k_rho: 0.6
+    k_alpha: 1.8
+    k_beta: -0.5
+    vision_timeout_sec: 1.0
+    odom_timeout_sec: 0.6
+    vision_odom_disagreement_m: 0.45
+    vision_odom_disagreement_rad: 0.35
+    require_vision_for_goal: true
+
+lab5_obstacle_guard:
+  ros__parameters:
+    bumper_topic: /bumper
+    sensor_timeout_sec: 1.5
+    use_light_flags: true
+    release_samples: 3
+
+lab5_vel_mux:
+  ros__parameters:
+    source_topics:
+      - /obstacle_avoidance/cmd_vel
+      - /vision_feedback/cmd_vel
+      - /feedback/cmd_vel
+    source_priorities: [100, 50, 10]
+    source_timeouts_ms: [250, 350, 350]
+    publish_rate_hz: 20.0
+    heartbeat_timeout_ms: 500
+    mode_timeout_ms: 500
+    arm_timeout_ms: 500
+    max_forward_speed_m_s: 0.08
+    max_turn_speed_rad_s: 0.28

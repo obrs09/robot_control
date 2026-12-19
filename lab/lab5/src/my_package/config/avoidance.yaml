@@ -1,0 +1,13 @@
+obstacle_avoidance:
+  ros__parameters:
+    bumper_topic: /bumper
+    use_scan: false               # Standard Create 2 has no /scan lidar
+    scan_topic: /scan
+    slow_speed: 0.08
+    turn_speed: 0.5
+    turn_seconds: 0.9
+    max_turn_seconds: 3.0
+    creep_seconds: 0.45
+    front_threshold: 1.0         # Only used if use_scan is true
+    front_half_angle_deg: 30.0   # Only used if use_scan is true
+    sensor_timeout_sec: 2.0

@@ -1,0 +1,51 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    use_sim_time: true
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    base_controller:
+      type: diff_drive_controller/DiffDriveController
+    mast_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+base_controller:
+  ros__parameters:
+    left_wheel_names: [left_wheel_joint]
+    right_wheel_names: [right_wheel_joint]
+    # Radius and separation are filled from lighting_description/config/robot.yaml.
+    wheel_radius: 0.12
+    wheel_separation: 0.46
+    publish_rate: 50.0
+    odom_frame_id: odom
+    base_frame_id: base_link
+    position_feedback: true
+    open_loop: false
+    enable_odom_tf: true
+    use_stamped_vel: false
+    cmd_vel_timeout: 0.4
+    linear.x.has_velocity_limits: true
+    linear.x.max_velocity: 0.25
+    linear.x.min_velocity: -0.25
+    linear.x.has_acceleration_limits: true
+    linear.x.max_acceleration: 0.8
+    linear.x.min_acceleration: -0.8
+    angular.z.has_velocity_limits: true
+    angular.z.max_velocity: 0.7
+    angular.z.min_velocity: -0.7
+    angular.z.has_acceleration_limits: true
+    angular.z.max_acceleration: 2.0
+    angular.z.min_acceleration: -2.0
+mast_controller:
+  ros__parameters:
+    joints: [lift_joint, pan_joint, tilt_joint]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: false
+    constraints:
+      stopped_velocity_tolerance: 0.05
+      goal_time: 2.0
+      lift_joint: {trajectory: 0.1, goal: 0.015}
+      pan_joint: {trajectory: 0.2, goal: 0.03}
+      tilt_joint: {trajectory: 0.2, goal: 0.03}

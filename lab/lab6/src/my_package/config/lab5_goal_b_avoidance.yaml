@@ -1,0 +1,21 @@
+lab5_goal_b_avoidance:
+  ros__parameters:
+    bumper_topic: /bumper
+    sensor_timeout_s: 0.75
+    command_timeout_s: 0.45
+    turn_speed_rad_s: 0.20
+    creep_speed_m_s: 0.035
+    creep_turn_rad_s: 0.10
+    turn_seconds: 0.60
+    creep_seconds: 0.30
+    max_avoidance_s: 4.0
+    max_away_turn_s: 12.0
+    trigger_samples: 2
+    release_samples: 3
+
+    # Keep FALSE until operator has physically confirmed 360-degree sweep
+    # clearance at B. If TRUE, for B TURN only, allow clockwise rotation when
+    # exclusively left/left-front IR is active, with fresh odom navigation.
+    # Any central/right IR or touch bumper still blocks it. This is not
+    # proof of collision-free clearance: visually check full robot footprint.
+    allow_verified_right_turn_away_from_left_ir: false

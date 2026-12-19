@@ -1,0 +1,18 @@
+Append to the EXISTING console_scripts list in setup.py (DO NOT remove old entries):
+
+'vision_pose_estimator = my_package.vision_pose_estimator:main',
+'lab5_route_controller = my_package.lab5_route_controller:main',
+'lab5_safe_mux = my_package.lab5_safe_mux:main',
+
+Make sure setup.py imports:
+
+import os
+from glob import glob
+
+Make sure the EXISTING setup(..., data_files=[...], ...) installs launch and config:
+
+(os.path.join('share', package_name, 'launch'), glob('launch/*.launch.py')),
+(os.path.join('share', package_name, 'config'), glob('config/*.yaml')),
+
+Do NOT create a second data_files keyword. Use your existing package_name.
+The original files vel_mux.py and obstacle_avoidance_light.py must remain installed.

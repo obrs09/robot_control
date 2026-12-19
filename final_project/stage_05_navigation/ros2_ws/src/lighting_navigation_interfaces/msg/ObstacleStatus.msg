@@ -1,0 +1,14 @@
+std_msgs/Header header
+bool scan_valid
+bool motion_permitted
+bool stop_latched
+string state
+string reason
+float64 scan_age_sec
+float64 clearance_m
+float64 nearest_surface_m
+float64 speed_scale
+float64 requested_linear_mps
+float64 requested_angular_rps
+float64 output_linear_mps
+float64 output_angular_rps

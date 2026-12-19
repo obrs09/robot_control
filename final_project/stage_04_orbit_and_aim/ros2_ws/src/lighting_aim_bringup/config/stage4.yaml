@@ -1,0 +1,21 @@
+aim_controller:
+  ros__parameters:
+    control_rate: 20.0
+    target_timeout: 0.5
+    transform_timeout: 0.2
+    filter_time_constant: 0.10
+    min_target_distance: 0.35
+    base_frame: base_link
+    fixed_frame: odom
+    pivot_frame: lamp_link
+    light_frame: light_frame
+mast_manager:
+  ros__parameters:
+    command_timeout: 0.30
+    feedback_timeout: 0.5
+    target_timeout: 0.5
+    trajectory_horizon: 0.12
+    pan_speed: 0.75
+    tilt_speed: 0.55
+    lift_resume_grace: 0.6
+

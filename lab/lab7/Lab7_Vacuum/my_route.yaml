@@ -1,0 +1,47 @@
+# Distances in metres. A positive turn is left when looking along the vehicle's current heading.
+base_course: my_course.yaml
+route:
+  # X -> A: up the blue lane, west along the cross-aisle, south, then east into the yellow bay.
+  - wait_tag: "3"
+  - forward_m: 1.25
+  - turn_deg: 90
+  - forward_m: 1.72
+  - wait_tag: "4"        # The north-wall tag is ahead on the right before the west bend.
+  - forward_m: 1.05      # 1.72 + 1.05 = 2.77 m west
+  - turn_deg: 90
+  - forward_m: 0.84
+  - wait_tag: {id: "6", required: false, timeout_s: 4.0}  # Resume on odometry if ID 6 is unavailable.
+  - forward_m: 0.96      # 0.84 + 0.96 = 1.80 m south
+  - turn_deg: 90
+  - forward_m: 0.35
+  - dock: a
+
+  # A -> B: retrace the A spur and cross-aisle, then enter the upper loading branch.
+  - turn_deg: 180
+  - forward_m: 0.35
+  - turn_deg: -90
+  - forward_m: 1.80
+  - turn_deg: -90
+  - forward_m: 2.77
+  - turn_deg: 90
+  - forward_m: 1.76
+  - turn_deg: 90
+  - forward_m: 0.45
+  - dock: b
+
+  # B -> C: retrace the B spur, travel south, then enter the red pocket to the east.
+  - turn_deg: 180
+  - forward_m: 0.45
+  - turn_deg: -90
+  - forward_m: 1.08
+  - turn_deg: 90
+  - forward_m: 0.65
+  - dock: c
+
+  # C -> finish: return to the blue lane and cross the same tape in the inbound direction.
+  - turn_deg: 180
+  - forward_m: 0.65
+  - turn_deg: 90
+  - forward_m: 1.50
+  - forward_m: 0.25      # y=0.43 after 1.50 m; clear the tape at y=0.42 with the rear of the chassis.
+  - finish: true

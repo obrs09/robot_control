@@ -1,0 +1,487 @@
+map:
+  bounds:
+  - -3.106
+  - -0.886
+  - 1.034
+  - 3.346
+  walls:
+  - - -0.252
+    - -0.354
+    - 0.252
+    - -0.27
+  - - 0.252
+    - -0.27
+    - 0.336
+    - 1.01568
+  - - 0.252
+    - 1.01568
+    - 0.336
+    - 1.678
+  - - 0.252
+    - 1.594
+    - 0.95
+    - 1.678
+  - - 0.95
+    - 1.678
+    - 1.034
+    - 2.182
+  - - 0.252
+    - 2.182
+    - 0.95
+    - 2.266
+  - - 0.252
+    - 2.182
+    - 0.336
+    - 3.262
+  - - -0.36532
+    - 3.262
+    - 0.252
+    - 3.346
+  - - -0.48676
+    - 3.262
+    - -0.36532
+    - 3.346
+  - - -0.59808
+    - 3.262
+    - -0.48676
+    - 3.346
+  - - -0.76
+    - 3.262
+    - -0.59808
+    - 3.346
+  - - -0.844
+    - 2.98984
+    - -0.76
+    - 3.262
+  - - -0.844
+    - 2.758
+    - -0.76
+    - 2.98984
+  - - -0.76
+    - 2.674
+    - -0.252
+    - 2.758
+  - - -0.336
+    - 1.502
+    - -0.252
+    - 2.758
+  - - -3.022
+    - 1.502
+    - -0.252
+    - 1.586
+  - - -3.106
+    - 1.0412
+    - -3.022
+    - 1.502
+  - - -3.106
+    - 0.90296
+    - -3.022
+    - 1.0412
+  - - -3.106
+    - 0.76472
+    - -3.022
+    - 0.90296
+  - - -3.106
+    - 0.60344
+    - -3.022
+    - 0.76472
+  - - -3.106
+    - -0.06472
+    - -3.022
+    - 0.60344
+  - - -3.106
+    - -0.29512
+    - -3.022
+    - -0.06472
+  - - -3.106
+    - -0.802
+    - -3.022
+    - -0.29512
+  - - -3.022
+    - -0.886
+    - -2.1
+    - -0.802
+  - - -2.1
+    - -0.802
+    - -2.016
+    - -0.298
+  - - -2.518
+    - -0.298
+    - -2.1
+    - -0.214
+  - - -2.518
+    - -0.298
+    - -2.434
+    - 0.14264
+  - - -2.518
+    - 0.14264
+    - -2.434
+    - 0.998
+  - - -2.518
+    - 0.914
+    - -0.252
+    - 0.998
+  - - -0.336
+    - -0.27
+    - -0.252
+    - 0.998
+  - - -0.336
+    - -0.354
+    - -0.252
+    - -0.27
+  - - 0.252
+    - -0.354
+    - 0.336
+    - -0.27
+  - - 0.95
+    - 1.594
+    - 1.034
+    - 1.678
+  - - 0.95
+    - 2.182
+    - 1.034
+    - 2.266
+  - - 0.252
+    - 3.262
+    - 0.336
+    - 3.346
+  - - -0.844
+    - 3.262
+    - -0.76
+    - 3.346
+  - - -0.844
+    - 2.674
+    - -0.76
+    - 2.758
+  - - -3.106
+    - 1.502
+    - -3.022
+    - 1.586
+  - - -3.106
+    - -0.886
+    - -3.022
+    - -0.802
+  - - -2.1
+    - -0.886
+    - -2.016
+    - -0.802
+  - - -2.1
+    - -0.298
+    - -2.016
+    - -0.214
+  wall_colors:
+  - '#4d48a9'
+  - '#4d48a9'
+  - '#bb4250'
+  - '#bb4250'
+  - '#bb4250'
+  - '#bb4250'
+  - '#bb4250'
+  - '#bb4250'
+  - '#238455'
+  - '#4d48a9'
+  - '#238455'
+  - '#bb4250'
+  - '#238455'
+  - '#238455'
+  - '#238455'
+  - '#238455'
+  - '#238455'
+  - '#4d48a9'
+  - '#e7ab22'
+  - '#4d48a9'
+  - '#e7ab22'
+  - '#bb4250'
+  - '#e7ab22'
+  - '#e7ab22'
+  - '#e7ab22'
+  - '#e7ab22'
+  - '#e7ab22'
+  - '#4d48a9'
+  - '#4d48a9'
+  - '#4d48a9'
+  - '#4d48a9'
+  - '#4d48a9'
+  - '#bb4250'
+  - '#bb4250'
+  - '#bb4250'
+  - '#bb4250'
+  - '#238455'
+  - '#238455'
+  - '#e7ab22'
+  - '#e7ab22'
+  - '#e7ab22'
+  wall_height_m: 0.145
+  start:
+  - 0.0
+  - 0.0
+  - 90
+  finish_line:
+  - - -0.252
+    - 0.42
+  - - 0.252
+    - 0.42
+  finish:
+  - 0.0
+  - 0.18
+  - -90
+  finish_clearance_m: 0.18
+  resolution_m: 0.03
+  clearance_m: 0.235
+visit_order:
+- a
+- b
+- c
+mobile:
+  ssh_host: ''
+  video_device: /dev/video0
+  camera_yaml: auto
+  base_test_dwell_s: 2.0
+  odom_topic: /odom
+  bumper_topic: /bumper
+  cmd_vel_topic: /cmd_vel
+  localization: odom_tags
+  camera_frame: camera
+  base_from_camera:
+  - -0.0327929
+  - -0.0419816
+  - 0.158678
+  - -0.565954
+  - 0.492584
+  - -0.456448
+  - 0.478238
+  tag_world_poses:
+    '1': &id001
+    - -3.022
+    - 1.16792
+    - 0.155
+    - 0.5
+    - 0.5
+    - 0.5
+    - 0.5
+    '2': &id002
+    - 0.252
+    - 1.4832
+    - 0.155
+    - -0.5
+    - 0.5
+    - 0.5
+    - -0.5
+    '3': &id003
+    - -0.02124
+    - 3.262
+    - 0.155
+    - 0.70711
+    - 0.0
+    - 0.0
+    - 0.70711
+    '4': &id004
+    - -2.7173
+    - 1.502
+    - 0.155
+    - 0.70711
+    - 0.0
+    - 0.0
+    - 0.70711
+    '5': &id005
+    - 0.0
+    - -0.27
+    - 0.155
+    - 0.0
+    - 0.70711
+    - 0.70711
+    - 0.0
+    '6': &id006
+    - -2.80072
+    - -0.802
+    - 0.155
+    - 0.0
+    - 0.70711
+    - 0.70711
+    - 0.0
+  tag_size_m: 0.136
+  tag_wait_timeout_s: 8.0
+  sim_tag_min_edge_px: 40
+  map_frame: map
+  base_frame: base_link
+  max_linear_m_s: 0.18
+  max_angular_rad_s: 0.75
+  dock_xy_tol_m: 0.018
+  route_xy_tol_m: 0.008
+  dock_yaw_tol_deg: 4
+  stationary_s: 0.45
+  nav_timeout_s: 180
+  pick_timeout_s: 100
+  target_timeout_s: 18
+  receipt_timeout_s: 8
+  receipt_mode: dispatch
+  on_unconfirmed: stop
+  receipt_topic: /lab7/received_total
+  model_tag_world_poses:
+    '1': *id001
+    '2': *id002
+    '3': *id003
+    '4': *id004
+    '5': *id005
+    '6': *id006
+arm_defaults:
+  base_from_tag_xyz_m:
+  - 0.1818
+  - 0.2365
+  - -0.005
+  base_from_tag_quat_xyzw:
+  - 0
+  - 0
+  - 0.99915
+  - 0.04124
+  tcp_rpy_rad:
+  - 3.1416
+  - 0.0
+  - 1.5708
+  grasp_z_source: fixed
+  grasp_tcp_z_m: 0.0175
+  table_z_m: -0.005
+  cube_height_m: 0.025
+  press_m: 0.003
+  camera_z_bias_m: 0.0
+  max_cube_height_m: 0.1
+  travel_z_m: 0.15
+  approach_dz_m: 0.04
+  hold_s: 3.0
+  gripper_settle_s: 1.5
+  travel_speed_mm_s: 40.0
+  descent_speed_mm_s: 15.0
+  workspace_min_m:
+  - -0.05
+  - -0.15
+  - -0.004
+  workspace_max_m:
+  - 0.4
+  - 0.42
+  - 0.25
+  chute_tcp_m:
+  - 0.335
+  - 0.01
+  - 0.067
+  stage_at_start: true
+  stack_base_m:
+  - 0.277
+  - -0.066
+  - -0.005
+  stack_release_gap_m: 0.002
+  observation_tcp_m:
+  - 0.31
+  - 0.118
+  - 0.15
+  pick_region_m:
+  - 0.125
+  - -0.108
+  - 0.268
+  - 0.112
+  target_mode: stereo
+  table_tag_mode: auto
+  slots_m:
+  - - 0.155
+    - -0.072
+    - 0.02
+  - - 0.221
+    - -0.035
+    - 0.02
+  - - 0.166
+    - 0.04
+    - 0.02
+  - - 0.231
+    - 0.084
+    - 0.02
+  left_device: /dev/video0
+  right_device: /dev/video2
+  left_yaml: auto
+  right_yaml: auto
+  left_tag_params: auto
+  right_tag_params: auto
+  tag_id: 1
+  tag_size_m: 0.136
+  max_reprojection_px: 3.0
+  stereo_height_tolerance_m: 0.033
+  dark_threshold: 80
+stations:
+  a:
+    dock:
+    - -2.42
+    - -0.55
+    - 0
+    robot_ip: null
+    ssh_host: ''
+    sim_chute_inlet_xy_m:
+    - -2.42
+    - -0.2
+    sim_chute_outlet_xy_m:
+    - -2.42
+    - -0.55
+  b:
+    dock:
+    - -0.45
+    - 3.01
+    - 180
+    robot_ip: null
+    ssh_host: ''
+    sim_chute_inlet_xy_m:
+    - -0.45
+    - 2.65
+    sim_chute_outlet_xy_m:
+    - -0.45
+    - 3.01
+  c:
+    dock:
+    - 0.65
+    - 1.93
+    - 0
+    robot_ip: null
+    ssh_host: ''
+    sim_chute_inlet_xy_m:
+    - 0.65
+    - 1.57
+    sim_chute_outlet_xy_m:
+    - 0.65
+    - 1.93
+route:
+- wait_tag: '3'
+- forward_m: 1.25
+- turn_deg: 90
+- forward_m: 1.72
+- wait_tag: '4'
+- forward_m: 1.05
+- turn_deg: 90
+- forward_m: 0.84
+- wait_tag:
+    id: '6'
+    required: false
+    timeout_s: 4.0
+- forward_m: 0.96
+- turn_deg: 90
+- forward_m: 0.35
+- dock: a
+- turn_deg: 180
+- forward_m: 0.35
+- turn_deg: -90
+- forward_m: 1.8
+- turn_deg: -90
+- forward_m: 2.77
+- turn_deg: 90
+- forward_m: 1.76
+- turn_deg: 90
+- forward_m: 0.45
+- dock: b
+- turn_deg: 180
+- forward_m: 0.45
+- turn_deg: -90
+- forward_m: 1.08
+- turn_deg: 90
+- forward_m: 0.65
+- dock: c
+- turn_deg: 180
+- forward_m: 0.65
+- turn_deg: 90
+- forward_m: 1.5
+- forward_m: 0.25
+- finish: true

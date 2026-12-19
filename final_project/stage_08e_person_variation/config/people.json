@@ -1,0 +1,6 @@
+{
+  "reference": {"label": "原标定人物", "garment": "原版短袖、牛仔裤", "height": 1.0, "width": 1.0, "depth": 1.0, "waist": 0.0, "shirt_loft_m": 0.0, "hem_drop_m": 0.0, "shirt_rgb": null, "pants_rgb": null},
+  "compact": {"label": "矮瘦", "garment": "青绿合身短袖、卡其裤", "height": 0.84, "width": 0.82, "depth": 0.85, "waist": -0.05, "shirt_loft_m": 0.002, "hem_drop_m": 0.0, "shirt_rgb": [40, 150, 126], "pants_rgb": [165, 141, 103]},
+  "broad": {"label": "宽厚", "garment": "橙色加厚上衣、深色长裤", "height": 0.92, "width": 1.24, "depth": 1.22, "waist": 0.18, "shirt_loft_m": 0.032, "hem_drop_m": 0.085, "shirt_rgb": [210, 106, 51], "pants_rgb": [63, 65, 72]},
+  "tall": {"label": "高瘦", "garment": "蓝色条纹长上衣、灰裤", "height": 1.06, "width": 0.90, "depth": 0.90, "waist": -0.08, "shirt_loft_m": 0.015, "hem_drop_m": 0.145, "shirt_rgb": [57, 96, 151], "pants_rgb": [122, 128, 139]}
+}

@@ -1,0 +1,21 @@
+# Lab 5 Part 1 - AprilTag configuration.
+# IMPORTANT: The 0.144 m example is valid ONLY if the actual printed tag's
+# coded square edge measures 14.4 cm. Measure it before using this file.
+apriltag:
+  ros__parameters:
+    image_transport: raw
+    family: 36h11
+    size: 0.144
+    max_hamming: 0
+    pose_estimation_method: pnp
+    detector:
+      threads: 1
+      decimate: 1.0
+      blur: 0.0
+      refine: true
+      sharpening: 0.25
+      debug: false
+    tag:
+      ids: [1]
+      frames: [tag_1]
+      sizes: [0.144]

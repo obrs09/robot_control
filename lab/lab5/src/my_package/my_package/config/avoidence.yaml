@@ -1,0 +1,14 @@
+obstacle_avoidance:
+  ros__parameters:
+    bumper_topic: /bumper
+    use_light_sensors: true
+    # 0 = use the driver's light detection flags, do not use raw readings.
+    # Set a nonzero raw threshold only after observing/calibrating this robot.
+    raw_light_threshold: 0
+    sensor_timeout_sec: 0.6
+    turn_speed_rad_s: 0.55
+    release_turn_sec: 0.6
+    creep_duration_sec: 0.35
+    creep_speed_m_s: 0.05
+    default_turn_sign: -1
+    publish_rate_hz: 20.0

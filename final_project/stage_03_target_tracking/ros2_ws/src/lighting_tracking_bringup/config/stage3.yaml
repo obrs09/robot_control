@@ -1,0 +1,17 @@
+# One source for simulated camera dimensions and tag geometry.
+camera:
+  width: 640
+  height: 480
+  horizontal_fov: 1.05
+  rate: 10
+  optical_frame: camera_optical_frame
+tag:
+  family: tag36h11
+  id: 0
+  size: 0.32  # outer black square, excludes white quiet border
+tracking:
+  base_frame: base_link
+  timeout_sec: 0.75
+  min_side_px: 16.0
+  max_error_px: 1.5
+

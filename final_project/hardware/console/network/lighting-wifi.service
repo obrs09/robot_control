@@ -1,0 +1,23 @@
+[Unit]
+Description=Home Wi-Fi or offline robot access point
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/libexec/lighting-wifi
+Environment=LC_ALL=C
+RuntimeDirectory=lighting-wifi
+RuntimeDirectoryMode=0755
+NoNewPrivileges=yes
+CapabilityBoundingSet=CAP_SETUID CAP_SETGID
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+Restart=on-failure
+RestartSec=4
+
+[Install]
+WantedBy=multi-user.target

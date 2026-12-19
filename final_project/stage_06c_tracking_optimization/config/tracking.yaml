@@ -1,0 +1,10 @@
+tracking_compensator:
+  ros__parameters:
+    use_sim_time: true
+    prediction_horizon: 0.16
+    max_lead_rad: 0.15
+    motion_timeout: 0.15
+    reference_timeout: 0.20
+    target_timeout: 0.40
+    transform_timeout: 0.15
+    min_target_distance: 0.35

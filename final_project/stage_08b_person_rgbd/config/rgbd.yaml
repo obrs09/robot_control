@@ -1,0 +1,7 @@
+# A wider RGB-D lens leaves head and foot margins on the 2.35 m orbit.
+camera: {width: 640, height: 480, horizontal_fov: 1.48, rate: 10}
+# Framing landmark is the standing body axis at this fraction of observed height.
+height_fraction: 0.60
+torso_surface_offset_m: 0.12
+valid_range_m: [0.35, 6.0]
+orbit_measurement_timeout_s: 0.55

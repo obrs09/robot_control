@@ -1,0 +1,682 @@
+<sdf version="1.8">
+  <model name="apriltag_1">
+    <static>true</static>
+    <link name="board">
+      <visual name="white_board">
+        <pose>0.012 0 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.02 0.4 0.4</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>1 1 1 1</ambient>
+          <diffuse>1 1 1 1</diffuse>
+          <emissive>1 1 1 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_0_0">
+        <pose>0.0015 0.14 0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_0_1">
+        <pose>0.0015 0.1 0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_0_2">
+        <pose>0.0015 0.06 0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_0_3">
+        <pose>0.0015 0.02 0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_0_4">
+        <pose>0.0015 -0.02 0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_0_5">
+        <pose>0.0015 -0.06 0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_0_6">
+        <pose>0.0015 -0.1 0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_0_7">
+        <pose>0.0015 -0.14 0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_1_0">
+        <pose>0.0015 0.14 0.1 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_1_2">
+        <pose>0.0015 0.06 0.1 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_1_3">
+        <pose>0.0015 0.02 0.1 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_1_5">
+        <pose>0.0015 -0.06 0.1 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_1_6">
+        <pose>0.0015 -0.1 0.1 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_1_7">
+        <pose>0.0015 -0.14 0.1 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_2_0">
+        <pose>0.0015 0.14 0.06 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_2_2">
+        <pose>0.0015 0.06 0.06 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_2_5">
+        <pose>0.0015 -0.06 0.06 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_2_7">
+        <pose>0.0015 -0.14 0.06 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_3_0">
+        <pose>0.0015 0.14 0.02 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_3_1">
+        <pose>0.0015 0.1 0.02 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_3_2">
+        <pose>0.0015 0.06 0.02 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_3_3">
+        <pose>0.0015 0.02 0.02 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_3_6">
+        <pose>0.0015 -0.1 0.02 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_3_7">
+        <pose>0.0015 -0.14 0.02 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_4_0">
+        <pose>0.0015 0.14 -0.02 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_4_1">
+        <pose>0.0015 0.1 -0.02 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_4_2">
+        <pose>0.0015 0.06 -0.02 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_4_7">
+        <pose>0.0015 -0.14 -0.02 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_5_0">
+        <pose>0.0015 0.14 -0.06 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_5_4">
+        <pose>0.0015 -0.02 -0.06 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_5_6">
+        <pose>0.0015 -0.1 -0.06 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_5_7">
+        <pose>0.0015 -0.14 -0.06 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_6_0">
+        <pose>0.0015 0.14 -0.1 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_6_1">
+        <pose>0.0015 0.1 -0.1 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_6_4">
+        <pose>0.0015 -0.02 -0.1 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_6_7">
+        <pose>0.0015 -0.14 -0.1 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_7_0">
+        <pose>0.0015 0.14 -0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_7_1">
+        <pose>0.0015 0.1 -0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_7_2">
+        <pose>0.0015 0.06 -0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_7_3">
+        <pose>0.0015 0.02 -0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_7_4">
+        <pose>0.0015 -0.02 -0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_7_5">
+        <pose>0.0015 -0.06 -0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_7_6">
+        <pose>0.0015 -0.1 -0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+      <visual name="cell_7_7">
+        <pose>0.0015 -0.14 -0.14 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.003 0.04 0.04</size>
+          </box>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <material>
+          <lighting>false</lighting>
+          <ambient>0 0 0 1</ambient>
+          <diffuse>0 0 0 1</diffuse>
+          <emissive>0 0 0 1</emissive>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,24 @@
+
+vision_pose_estimator:
+  ros__parameters:
+    world_frame: lab5_world
+    camera_frame: camera
+    tag1_frame: '1'
+    tag2_frame: '2'
+    max_tag_age_s: 0.35
+
+    # Both MUST be checked after collecting real geometry, before vision publishes.
+    camera_extrinsic_verified: false
+    tag_map_verified: false
+
+    # DEMO only: 10-trial average used for the user's RViz test.
+    # NOT a measured/validated camera extrinsic for actual navigation!
+    # [x, y, z, qx, qy, qz, qw] of camera relative to ROBOT origin.
+    robot_camera_pose: [-0.032789930, -0.123762890, 0.282553280,
+                     0.540481970, -0.471003620, 0.462259680, -0.521872420]
+
+    # PLACEHOLDERS. REPLACE with measured tag poses in frame lab5_world:
+    # [world_x, world_y, world_z, qx, qy, qz, qw]
+    # Tag orientation is crucial: it is NOT simply robot yaw.
+    tag1_world_pose: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    tag2_world_pose: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0]

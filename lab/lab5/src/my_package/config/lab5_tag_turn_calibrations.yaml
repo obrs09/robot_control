@@ -1,0 +1,7 @@
+# Translation in metres, quaternion xyzw. These are camera poses in the robot frame.
+classic:
+  source: R_T_C_four_plus_photo.npy; original measured groups 1,2,4,5 plus handoff photo
+  robot_camera_pose: [-0.03279291850285792, -0.04198157939085119, 0.1586775421143885, -0.5659543293085445, 0.49258371166120535, -0.45644842199026747, 0.4782382483716467]
+joint:
+  source: joint-only real five-group fit closest to B, standard camera_T_tag direction, groups 2,4,7,8-near,9
+  robot_camera_pose: [-0.07278885573326432, -0.0745357373815406, 0.17633778721612176, -0.570209782555626, 0.5170422175493247, -0.45211287003090994, 0.45069069427042335]

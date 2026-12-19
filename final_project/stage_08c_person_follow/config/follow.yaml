@@ -1,0 +1,8 @@
+distance_m: 2.35
+range_gain: 1.1
+bearing_gain: 1.4
+max_forward_mps: 0.23
+max_reverse_mps: 0.13
+max_turn_rps: 0.55
+stale_s: 0.50
+max_person_speed_mps: 0.65

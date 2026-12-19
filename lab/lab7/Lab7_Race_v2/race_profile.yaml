@@ -1,0 +1,10 @@
+# Used by run_lab7.py --race and by sim/run.py --config race_profile.yaml.
+# The route, wall map, arm poses, cameras and SSH logins come from your existing YAML files.
+base_route: my_route.yaml
+mobile:
+  max_linear_m_s: 0.22
+  max_angular_rad_s: 0.90
+arm_defaults:
+  travel_speed_mm_s: 75.0
+  park_between_drops: false
+# Per-station overrides in my_course.yaml and mobile overrides in my_route.yaml take precedence.

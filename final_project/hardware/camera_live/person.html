@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>底盘相机 · 人体跟踪</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101214;color:#f0f2f4;font:16px Inter,system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1400px;margin:auto;padding:20px clamp(12px,3vw,40px)}
+header,footer{display:flex;gap:12px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}h1{font-size:clamp(19px,3vw,26px);margin:0}
+img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#050606;border-radius:8px;max-height:78vh;margin:14px 0}
+footer{color:#c4ccd0}#state{color:#91e8b5}
+</style>
+<main><header><h1>底盘相机 · 人体跟踪</h1><span id="state">正在连接…</span></header>
+<img id="feed" src="/live.mjpg" alt="IMX708 广角摄像头画面与实时人体检测框">
+<footer><span>白十字是画面中心，绿点是人体框内的跟踪位置。</span><span id="motion"></span><span id="timing"></span></footer></main>
+<script>
+const state=document.querySelector('#state'), timing=document.querySelector('#timing'), feed=document.querySelector('#feed'), motion=document.querySelector('#motion');
+let reconnect=false;
+feed.onerror=()=>{reconnect=true};
+async function poll(){
+  try{
+    const s=await(await fetch('/status',{cache:'no-store'})).json();
+    state.textContent=s.fresh ? (s.people.length ? '检测到 '+s.people.length+' 人' : '等待人物入镜') : '等待相机新画面';
+    timing.textContent=s.fresh ? '识别耗时 '+Math.round(s.inference_ms)+' 毫秒/帧' : '';
+    const m=s.motion;
+    if(m){
+      const states={waiting:'等待可跟随的人物',acquiring:'正在锁定人物',settling:'等待转动后的新画面',follow:'正在跟随',centered:'人物已居中',axis_hold:'保持角度',limit:'已到行程边界',low_score_or_cropped:'等待清楚的人物框'};
+      const phase=m.phase==='TRACK'?(states[m.tracking_state]||'正在跟随'):(m.phase==='CENTER'?'云台回中':'云台已开启');
+      const pitch=m.pitch_deg;
+      const vertical=pitch==null?'':(Math.abs(pitch)<1?' · 平视':(' · '+(pitch<0?'抬头 ':'低头 ')+Math.round(Math.abs(pitch))+'°'));
+      motion.textContent=(m.active?phase:'云台已停')+' · 水平 '+m.relative+'°'+vertical+(m.limited?' · 水平请求 '+m.requested_relative+'° 超出行程':'');
+    }else{motion.textContent='';}
+    if(s.fresh&&reconnect){reconnect=false;feed.src='/live.mjpg'}
+  }catch{state.textContent='树莓派连接已断开';timing.textContent='';motion.textContent='';reconnect=true}
+  setTimeout(poll,850);
+}
+poll();
+</script>
+</html>

@@ -1,0 +1,15 @@
+std_msgs/Header header
+bool active
+string state
+string reason
+uint64 request_id
+bool complete
+bool success
+float64 radius_m
+float64 measured_radius_m
+float64 requested_angle_rad
+float64 progress_rad
+float64 front_angle_rad
+int8 direction
+float64 linear_mps
+float64 angular_rps

@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="chassis_rgbd" default="true"/>
+  <xacro:arg name="chassis_imager_config" default="../../stage_08b_person_rgbd/config/rgbd.yaml"/>
+  <xacro:include filename="../../stage_07c_dual_gimbal/description/camera_gimbal.xacro"/>
+</robot>

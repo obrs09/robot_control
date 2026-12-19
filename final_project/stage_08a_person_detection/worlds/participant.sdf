@@ -1,0 +1,30 @@
+<sdf version="1.8">
+  <model name="participant">
+    <link name="anchor"/>
+    <joint name="anchor_to_room" type="fixed"><parent>world</parent><child>anchor</child></joint>
+    <link name="body">
+      <inertial><pose>0 0 0.92 0 0 0</pose><mass>75</mass>
+        <inertia><ixx>21</ixx><iyy>21</iyy><izz>2.6</izz></inertia>
+      </inertial>
+      <visual name="standing_person">
+        <!-- The mesh faces -Y. Rotate it here so body +X points out of the face. -->
+        <pose>0 0 0.02 0.04 0 1.5707963267948966</pose>
+        <geometry><mesh><uri>model://person_standing/meshes/standing.dae</uri></mesh></geometry>
+      </visual>
+      <collision name="standing_volume"><pose>0 0 .91 0 0 0</pose>
+        <geometry><cylinder><radius>.21</radius><length>1.82</length></cylinder></geometry>
+      </collision>
+    </link>
+    <joint name="body_turn" type="revolute"><parent>anchor</parent><child>body</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-100</lower><upper>100</upper><effort>100</effort><velocity>1</velocity></limit></axis>
+    </joint>
+    <plugin filename="ignition-gazebo-joint-controller-system" name="ignition::gazebo::systems::JointController">
+      <joint_name>body_turn</joint_name><topic>/person_fixture/turn_rate</topic>
+    </plugin>
+    <plugin filename="ignition-gazebo-pose-publisher-system" name="ignition::gazebo::systems::PosePublisher">
+      <publish_link_pose>true</publish_link_pose><publish_model_pose>true</publish_model_pose>
+      <publish_nested_model_pose>true</publish_nested_model_pose><use_pose_vector_msg>true</use_pose_vector_msg>
+      <update_frequency>30</update_frequency>
+    </plugin>
+  </model>
+</sdf>

@@ -1,0 +1,31 @@
+# Goal positions use metres. frame_id must be the AprilTag or base frame.
+geometry_msgs/PoseStamped cube_pose
+geometry_msgs/PointStamped place_point
+bool use_latest_detection
+bool align_cube_yaw
+bool dry_run
+# A partial-stack station can go straight from the post-release retreat to a remembered pickup.
+bool next_from_stack
+---
+bool success
+bool dry_run
+bool placement_verified
+bool diverted_to_chute
+string message
+string log_path
+# Visual cube-center error after release and retreat. NaN when unavailable.
+float64 final_pose_error_m
+# Controller tracking errors at the release waypoint. NaN when unavailable.
+float64 release_tcp_position_error_m
+float64 release_tcp_orientation_error_rad
+---
+string stage
+string step
+uint32 completed_steps
+uint32 total_steps
+bool has_tcp_target
+geometry_msgs/PoseStamped target_tcp
+bool has_tcp_measurement
+geometry_msgs/PoseStamped actual_tcp
+float64[] joint_angles_rad
+float64 tcp_position_error_m

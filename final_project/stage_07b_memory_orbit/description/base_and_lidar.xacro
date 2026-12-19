@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="../../stage_07a_base_camera/description/base_camera.xacro"/>
+  <xacro:include filename="$(find lighting_lidar)/urdf/lidar.xacro"/>
+  <xacro:lidar_self_visual link="base_camera_link"/>
+</robot>

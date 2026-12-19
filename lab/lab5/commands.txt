@@ -1,0 +1,12 @@
+DEVICE=/dev/video4
+
+ros2 run v4l2_camera v4l2_camera_node --ros-args -p video_device:=/dev/video4 -p image_size:="[1280,720]" -p pixel_format:="YUYV" -p frame_rate:=30.0 -p camera_info_url:="file:///home/student/Desktop/student/src/my_package/calibrationdata/ost.yaml" -r image_raw:=/camera/image_raw -r camera_info:=/camera/camera_info
+
+ros2 run rqt_image_view rqt_image_view
+
+ros2 run image_proc image_proc --ros-args -r image:=/camera/image_raw -r camera_info:=/camera/camera_info -r image_rect:=/camera/image_rect
+
+ros2 run apriltag_ros apriltag_node --ros-args --params-file ~/Desktop/student/src/my_package/calibrationdata/apriltag_params.yaml -r image_rect:=/camera/image_rect -r camera_info:=/camera/camera_info
+
+ros2 topic echo /tf
+

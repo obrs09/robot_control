@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<robot name="lighting_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="controllers_file" default=""/>
+  <xacro:arg name="camera_width" default="320"/>
+  <xacro:arg name="camera_height" default="240"/>
+  <xacro:arg name="camera_hfov" default="1.05"/>
+  <xacro:arg name="camera_rate" default="10"/>
+  <xacro:arg name="sensor_extension" default=""/>
+  <xacro:arg name="control_extension" default=""/>
+  <xacro:property name="cfg" value="${xacro.load_yaml('$(find lighting_description)/config/robot.yaml')}"/>
+  <xacro:property name="limits" value="${cfg['joints']}"/>
+  <xacro:include filename="inertial.xacro"/><xacro:include filename="base.xacro"/><xacro:include filename="mast.xacro"/>
+  <xacro:mobile_base/><xacro:lighting_mast/>
+  <xacro:if value="${'$(arg sensor_extension)' != ''}">
+    <xacro:include filename="$(arg sensor_extension)"/>
+  </xacro:if>
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware><plugin>gz_ros2_control/GazeboSimSystem</plugin></hardware>
+    <joint name="left_wheel_joint"><command_interface name="velocity"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+    <joint name="right_wheel_joint"><command_interface name="velocity"/><state_interface name="position"/><state_interface name="velocity"/></joint>
+    <xacro:macro name="controlled_joint" params="name">
+      <joint name="${name}"><command_interface name="position"><param name="min">${limits[name]['lower']}</param><param name="max">${limits[name]['upper']}</param></command_interface><state_interface name="position"><param name="initial_value">0.0</param></state_interface><state_interface name="velocity"/></joint>
+    </xacro:macro>
+    <xacro:controlled_joint name="lift_joint"/><xacro:controlled_joint name="pan_joint"/><xacro:controlled_joint name="tilt_joint"/>
+    <xacro:if value="${'$(arg control_extension)' != ''}">
+      <xacro:include filename="$(arg control_extension)"/>
+    </xacro:if>
+  </ros2_control>
+  <gazebo><plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+    <parameters>$(arg controllers_file)</parameters><robot_param>robot_description</robot_param><robot_param_node>robot_state_publisher</robot_param_node>
+  </plugin></gazebo>
+  <gazebo><plugin filename="ignition-gazebo-pose-publisher-system" name="ignition::gazebo::systems::PosePublisher">
+    <!-- Fortress requires both model flags to publish the top-level model pose. -->
+    <publish_model_pose>true</publish_model_pose><publish_link_pose>false</publish_link_pose><publish_nested_model_pose>true</publish_nested_model_pose><use_pose_vector_msg>true</use_pose_vector_msg><update_frequency>30</update_frequency>
+  </plugin></gazebo>
+  <gazebo reference="camera_link"><preserveFixedJoint>true</preserveFixedJoint>
+    <sensor name="lamp_camera" type="camera"><always_on>true</always_on><update_rate>$(arg camera_rate)</update_rate><topic>/camera/image_raw</topic>
+      <camera><horizontal_fov>$(arg camera_hfov)</horizontal_fov><image><width>$(arg camera_width)</width><height>$(arg camera_height)</height><format>R8G8B8</format></image><clip><near>0.05</near><far>30</far></clip></camera>
+    </sensor>
+  </gazebo>
+</robot>

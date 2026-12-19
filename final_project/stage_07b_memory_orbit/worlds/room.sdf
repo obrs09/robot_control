@@ -1,0 +1,33 @@
+<sdf version="1.8"><world name="orbit_room">
+  <physics name="default" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1</real_time_factor></physics>
+  <plugin filename="ignition-gazebo-physics-system" name="ignition::gazebo::systems::Physics"/>
+  <plugin filename="ignition-gazebo-user-commands-system" name="ignition::gazebo::systems::UserCommands"/>
+  <plugin filename="ignition-gazebo-scene-broadcaster-system" name="ignition::gazebo::systems::SceneBroadcaster"/>
+  <plugin filename="ignition-gazebo-sensors-system" name="ignition::gazebo::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+  <light name="sun" type="directional"><pose>0 0 10 0 0 0</pose><diffuse>0.95 0.95 0.93 1</diffuse><direction>-.4 -.4 -1</direction><cast_shadows>false</cast_shadows></light>
+  <model name="floor"><static>true</static><link name="floor_link">
+    <collision name="floor"><geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry></collision>
+    <visual name="floor"><geometry><plane><normal>0 0 1</normal><size>30 30</size></plane></geometry>
+      <material><ambient>.68 .72 .70 1</ambient><diffuse>.68 .72 .70 1</diffuse></material></visual>
+  </link></model>
+  <model name="surveyed_walls"><static>true</static><link name="walls">
+    <collision name="west"><pose>-2.75 .45 .4 0 0 0</pose><geometry><box><size>.1 8.8 .8</size></box></geometry></collision>
+    <visual name="west"><pose>-2.75 .45 .4 0 0 0</pose><geometry><box><size>.1 8.8 .8</size></box></geometry><material><ambient>.33 .40 .40 1</ambient><diffuse>.33 .40 .40 1</diffuse></material></visual>
+    <collision name="east"><pose>7.70 .45 .4 0 0 0</pose><geometry><box><size>.1 8.8 .8</size></box></geometry></collision>
+    <visual name="east"><pose>7.70 .45 .4 0 0 0</pose><geometry><box><size>.1 8.8 .8</size></box></geometry><material><ambient>.36 .43 .43 1</ambient><diffuse>.36 .43 .43 1</diffuse></material></visual>
+    <collision name="south"><pose>2.475 -3.90 .4 0 0 0</pose><geometry><box><size>10.55 .1 .8</size></box></geometry></collision>
+    <visual name="south"><pose>2.475 -3.90 .4 0 0 0</pose><geometry><box><size>10.55 .1 .8</size></box></geometry><material><ambient>.48 .40 .33 1</ambient><diffuse>.48 .40 .33 1</diffuse></material></visual>
+    <collision name="north"><pose>2.475 4.80 .4 0 0 0</pose><geometry><box><size>10.55 .1 .8</size></box></geometry></collision>
+    <visual name="north"><pose>2.475 4.80 .4 0 0 0</pose><geometry><box><size>10.55 .1 .8</size></box></geometry><material><ambient>.37 .44 .45 1</ambient><diffuse>.37 .44 .45 1</diffuse></material></visual>
+  </link></model>
+  <include><uri>model://apriltag_0</uri><name>apriltag_target</name><pose>2.55 .35 1.25 0 0 0</pose></include>
+  <model name="tag_mount"><static>true</static><link name="post">
+    <visual name="post"><pose>2.58 .35 .515 0 0 0</pose><geometry><cylinder><radius>.026</radius><length>1.03</length></cylinder></geometry><material><ambient>.23 .29 .3 1</ambient><diffuse>.23 .29 .3 1</diffuse></material></visual>
+    <collision name="post"><pose>2.58 .35 .515 0 0 0</pose><geometry><cylinder><radius>.026</radius><length>1.03</length></cylinder></geometry></collision>
+  </link></model>
+  <model name="recording_camera"><static>true</static><pose>2.55 -5.0 6.55 0 .82 1.5707963</pose><link name="eye">
+    <sensor name="scene" type="camera"><always_on>true</always_on><update_rate>5</update_rate><topic>/orbit360/scene</topic>
+      <camera><horizontal_fov>.97</horizontal_fov><image><width>720</width><height>480</height><format>R8G8B8</format></image><clip><near>.05</near><far>25</far></clip></camera>
+    </sensor>
+  </link></model>
+</world></sdf>

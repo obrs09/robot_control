@@ -1,0 +1,4 @@
+# Metres from base_link and radians. The two axes intersect at the optical entrance.
+mount: [0.205, 0.135, 0.27]
+camera_pan_joint: {lower: -2.65, upper: 2.65, speed: 1.45}
+camera_tilt_joint: {lower: -0.70, upper: 1.00, speed: 1.10}

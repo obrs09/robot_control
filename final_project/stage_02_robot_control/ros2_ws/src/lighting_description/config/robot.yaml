@@ -1,0 +1,8 @@
+wheel_radius: 0.12
+wheel_separation: 0.46
+base_height: 0.22
+joints:
+  # Keep software travel inside the physics stops to avoid the DART limit lock.
+  lift_joint: {lower: 0.0, upper: 0.35, velocity: 0.15, sim_limit_margin: 0.01, sim_velocity_limit: 10.0}
+  pan_joint: {lower: -2.6, upper: 2.6, velocity: 0.8}
+  tilt_joint: {lower: -0.8, upper: 0.8, velocity: 0.6}

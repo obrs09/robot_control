@@ -1,0 +1,11 @@
+obstacle_guard:
+  ros__parameters:
+    scan_timeout: 0.4
+    command_timeout: 0.3
+    feedback_timeout: 0.35
+    transform_timeout: 0.25
+    radius: 0.34
+    stand_off: 0.15
+    slow_band: 0.55
+    reaction_time: 0.35
+    brake_acceleration: 0.5

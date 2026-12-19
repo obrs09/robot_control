@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>移动照明机器人 · 驾驶台</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<div id="pairScreen" class="gate" hidden><form id="pairForm" class="pair-box"><img src="/icon.svg" width="50" height="50" alt=""><h1>连接机器人</h1>
+<p>在已连接的电脑上点「连接手机」，输入它显示的八位配对码。首次使用电脑时，双击项目中的 Open-Console.cmd。</p>
+<label for="pairInput">配对码</label><input id="pairInput" autocomplete="one-time-code" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" required placeholder="00000000"><button class="primary">连接</button><p id="pairError" role="alert"></p></form></div>
+<div id="shell" hidden><aside><a class="brand" href="#" aria-label="移动照明机器人"><img src="/icon.svg" alt="" width="42" height="42"><span>照明机器人<small>Roomba 675</small></span></a>
+<nav aria-label="主要导航"><button data-page="drive" class="nav active"><i data-icon="drive"></i>驾驶台</button><button data-page="sensors" class="nav"><i data-icon="wave"></i>传感器</button></nav>
+<div class="side-bottom"><button id="pairPhone" class="nav"><i data-icon="phone"></i>连接手机</button><span id="network"><i class="dot"></i> 正在连接</span></div></aside>
+<main><header><div><p id="headerSub" class="eyebrow">机器人控制</p><h1 id="pageTitle">驾驶台</h1></div>
+<div class="header-actions"><button id="take" class="primary">接管控制</button><button id="panic" class="panic"><i data-icon="stop"></i> 全部停止</button></div></header>
+<p id="notice" class="notice" role="status" hidden></p>
+<div id="drivePage">
+<div class="tele-strip" aria-label="实时状态"><span><i class="dot" id="baseDot"></i> <b id="quickBase">底盘待连接</b></span><span>底盘电量 <b id="quickBattery">—</b></span><span>树莓派 <b id="quickTemp">—</b></span><span id="quickAge">等待读数</span></div>
+<details class="recording card" id="recordPanel">
+<summary><strong>实验记录</strong><span id="recordBadge" class="badge">待机</span><span id="recordSummary">Experiment Recording</span></summary>
+<div class="record-controls">
+<label for="recordName" id="recordLabel">实验编号</label>
+<input id="recordName" type="text" maxlength="48" placeholder="如 ARC_2M_CCW_01，留空自动编号" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button type="button" class="primary" id="recordStart" disabled>开始记录</button>
+<div id="recordLive" hidden><b id="recordCurrent"></b><span id="recordCount"></span></div>
+<button type="button" id="recordMark" hidden>打标记</button>
+<button type="button" id="recordStop" hidden>结束并保存</button>
+</div>
+<p class="help" id="recordHelp">树莓派每秒采样约 10 次，单次最长 1 小时。可切换页面或断开手机，记录会继续。只保存数据，不录视频。</p>
+<p class="help">记录和驾驶分开操作。结束记录不会停车，停车后也可继续记录。云台角度为指令值，推杆高度和底盘轨迹为估算值。</p>
+<p class="warning" id="recordWarning" role="alert" hidden></p>
+<div class="record-history"><strong>历史记录</strong><button type="button" id="recordRefresh" class="text-btn">刷新列表</button></div>
+<p class="help" id="recordListNote" role="status"></p><div id="recordFiles"></div>
+</details>
+<div class="top-grid"><section class="card video-card"><div class="card-title"><span><i data-icon="cam"></i><h2>相机画面</h2></span><span class="badge" id="camBadge">已关闭</span></div>
+<div class="screen"><div id="viewEmpty"><i data-icon="cam"></i><strong id="viewMsg">相机已关闭</strong><small id="viewHint">选择「实时画面」打开相机</small></div><img id="feed" alt="机器人实时摄像画面" hidden></div>
+<div class="video-tools"><div class="modes" aria-label="摄像机工作模式"><button data-mode="off">关闭</button><button data-mode="live">实时画面</button><button data-mode="detect">识别预览</button><button data-mode="follow">云台跟随</button></div><button id="focus" class="icon-btn" title="重新对焦" aria-label="重新对焦"><i data-icon="focus"></i></button></div>
+<div class="target-tools"><span id="targetLabel">识别目标</span><div class="modes" role="group" aria-labelledby="targetLabel"><button type="button" data-target="person" aria-pressed="true" disabled>人体</button><button type="button" data-target="face" aria-pressed="false" disabled>人脸</button></div></div>
+<div id="personConfidencePanel">
+<div class="arc-setup">
+<label for="personSelection">选人方式</label>
+<select id="personSelection" disabled><option value="highest">最高置信度</option><option value="locked">锁定同一人</option></select>
+<button type="button" id="reselectPerson" hidden disabled>重新选人</button>
+</div>
+<p class="help" id="selectionStatus" aria-live="polite"></p>
+<form id="personConfidenceForm">
+<div class="arc-setup">
+<label for="detectorPercent">检测最低分（%）</label>
+<input id="detectorPercent" type="number" inputmode="numeric" min="1" max="100" step="1" required value="30" aria-describedby="personConfidenceStatus">
+</div>
+<div class="arc-setup">
+<label for="personPercent">跟随最低分（%）</label>
+<input id="personPercent" type="number" inputmode="numeric" min="1" max="100" step="1" required value="45" aria-describedby="personConfidenceStatus">
+<button type="submit" id="applyPersonPercent" disabled>应用</button>
+</div>
+</form>
+<p class="help" id="personConfidenceStatus"></p>
+</div>
+<div class="video-meta" id="camStats"></div></section>
+<section class="card drive-card"><div class="card-title"><span><i data-icon="drive"></i><h2>底盘移动</h2></span><span class="badge" id="baseBadge">等待读数</span></div>
+<label class="base-mode">底盘模式 <select id="baseMode" disabled><option value="manual">手动驾驶</option><option value="arc">手控圆弧</option><option value="follow">定距跟随</option></select></label>
+<div class="pad" id="manualPad" aria-label="按住移动，松开停止"><button class="up press" data-drive="forward" aria-label="前进"><i data-icon="up"></i></button><button class="left press" data-drive="left" aria-label="左转"><i data-icon="left"></i></button><button class="middle" id="baseStop" aria-label="停止底盘"><i data-icon="stop"></i></button><button class="right press" data-drive="right" aria-label="右转"><i data-icon="right"></i></button><button class="down press" data-drive="back" aria-label="后退"><i data-icon="down"></i></button></div>
+<div id="arcPanel" hidden>
+<div class="arc-config">
+<div class="arc-setup"><label for="arcRadius">实测半径（m）</label><input id="arcRadius" type="number" min="1.5" max="3.5" step="any" value="3" inputmode="decimal"></div>
+<div id="detourSetup">
+<label class="detour-check"><input type="checkbox" id="useDetour" autocomplete="off"> 自动绕行一个已知障碍</label>
+<div id="detourFields" hidden>
+<label class="detour-check"><input type="checkbox" id="detourCompact" autocomplete="off"> 紧凑内绕（近距离障碍）</label>
+<p class="help" id="compactHelp" hidden>车先向人靠近，沿内弧通过，斜向并回。每次转向前会停稳。请把线圈收在车身内，确认靠人一侧整段畅通。</p>
+<p class="help">按住才走，松手停车。车会自动选侧并回到原弧。红外只能触发停车，无法测量盒子大小。</p>
+<div class="arc-setup"><label for="detourDirection">行进方向</label><select id="detourDirection"><option value="ccw">↺ 逆时针</option><option value="cw">↻ 顺时针</option></select></div>
+<p class="help">下列距离均为厘米。从起点轮轴中点沿原弧量，障碍范围要覆盖全部边角。</p>
+<div class="detour-grid">
+<label>原弧总长<input id="detourLength" type="number" min="1" step="any" inputmode="decimal"></label>
+<label>起点到障碍近端<input id="detourNear" type="number" min="1" step="any" inputmode="decimal"></label>
+<label>障碍沿弧长度<input id="detourDepth" type="number" min="1" step="any" inputmode="decimal"></label>
+<label>最远边到原弧的横距<input id="detourWidth" type="number" min="1" max="25" step="any" inputmode="decimal"></label>
+</div>
+<p class="help">从原弧向两侧量到其他障碍的最小净空。靠人是内侧，远离人是外侧。未核实的一侧填 0。</p>
+<div class="detour-grid">
+<label>内侧净空<input id="detourInner" type="number" min="0" step="any" value="0" inputmode="decimal"></label>
+<label>外侧净空<input id="detourOuter" type="number" min="0" step="any" value="0" inputmode="decimal"></label>
+</div>
+<button id="detourPreview" type="button">检查路线（不动车）</button>
+<p id="detourResult" role="status" class="help"></p>
+<label class="detour-check" id="detourConfirm" hidden><input type="checkbox" id="detourChecked" autocomplete="off"> 已核对整条路线、转向和终点净空，现场有人看护</label>
+</div></div>
+<button type="button" id="arcLock" disabled>锁定圆心与半径</button></div>
+<p class="help" id="arcHelp">保持一人站定，开启人体云台跟随，停稳后填写轮轴中点到人的实测距离。</p>
+<div id="arcMotion" hidden><div class="duo"><button class="press" id="arcCcw" data-arc="ccw" disabled>↺ 按住逆时针</button><button class="press" id="arcCw" data-arc="cw" disabled>↻ 按住顺时针</button></div>
+<div class="duo"><button id="arcStop" type="button">停止底盘</button><button id="arcLamp" type="button" disabled>灯光对准人</button></div></div>
+<output id="arcMeasure"></output><p id="detourProgress" hidden class="help"></p><p class="help" role="status" id="arcStatus"></p></div>
+<div id="followPanel" hidden>
+<div class="arc-setup"><label for="followReference">当前实测距离（m）</label><input id="followReference" type="number" min="1" max="5" step="any" inputmode="decimal"></div>
+<div class="arc-setup"><label for="followGoal">目标间距（m）</label><input id="followGoal" type="number" min="1.5" max="4" step="any" value="3" inputmode="decimal"></div>
+<p class="help" id="followHelp">人体框测距 · 开启人体云台跟随，确认绿框完整框住自己。站稳，填入轮轴中点到站位的实测距离，点一次标定。车轮保持停止。请保持站姿，坐下或弯腰前先暂停。</p>
+<div class="duo"><button id="followLock" type="button" disabled>标定并预览距离</button><button id="followLamp" type="button" disabled>灯光对准人</button></div>
+<output id="followMeasure"></output><p class="help" role="status" id="followStatus"></p>
+<div class="duo"><button id="followStart" type="button" disabled>开始跟随</button><button id="followPause" type="button" disabled>暂停底盘</button></div></div>
+<div class="speed"><label id="speedTitle" for="speed">移动速度</label><output id="speedLabel">75 mm/s</output><input type="range" id="speed" min="25" max="150" step="5" value="75"></div>
+<p class="help" id="manualHelp">按住方向键或 W A S D 移动，松开停止。</p><p id="baseGuard" class="warning" hidden></p>
+<div class="clean-control">
+<button type="button" id="returnManual" hidden disabled>停车并切回手动</button>
+<button type="button" id="pressClean" aria-describedby="cleanHint cleanStatus" disabled>按一次 CLEAN</button>
+<p class="help" id="cleanHint">SwitchBot 会按下机身键。车身已醒时可能开始清扫。</p>
+<button type="button" id="cleanCancel" hidden>取消</button>
+<button type="button" id="cleanConfirm" aria-describedby="cleanHint" hidden disabled>确认安全，按一次</button>
+<p class="help" id="cleanStatus" role="status"></p></div></section></div>
+<div class="act-grid"><section class="card motion-card" id="cameraHeadCard"></section>
+<section class="card motion-card"><div id="lampHeadCard"></div><div class="lamp-sync"><label for="syncMode">灯随相机</label>
+<select id="syncMode"><option value="point">同点 · 补偿视差</option><option value="parallel">平行 · 只同步方向</option><option id="arcSyncOption" value="arc" hidden>圆弧中的人</option><option id="followSyncOption" value="follow" hidden>定距跟随的人</option></select>
+<label id="syncDistanceRow" for="syncDistance">镜头到目标（m）<input id="syncDistance" type="number" min="0.001" step="any" value="1" inputmode="decimal"></label>
+<button type="button" id="syncToggle" disabled>开启同步</button><p class="help" id="syncStatus" role="status"></p></div></section>
+<section class="card motion-card"><div class="card-title"><span><i data-icon="lift"></i><h2>伸缩杆</h2></span><span class="badge" id="liftBadge"></span></div>
+<div class="height-read"><strong id="liftMm">—</strong><small>mm · 估算高度</small></div><div class="meter"><b id="liftBar"></b></div>
+<div class="duo"><button class="press" data-lift="extend"><i data-icon="up"></i> 按住伸出</button><button class="press" data-lift="retract"><i data-icon="down"></i> 按住缩回</button></div>
+<div class="lift-target"><label for="height">目标 mm</label><input id="height" type="number" min="0" max="200" value="100"><button id="liftGo">到位</button><button id="liftStop">停止</button></div>
+<button id="zero" class="text-btn">已完全缩回，设为零点</button><button id="liftCheck" class="text-btn">输入实测高度</button><button id="liftUnknown" class="text-btn">标记位置未知</button><p class="help" id="liftReferenceNote">行程 200 mm，按 14 mm/s 估算。</p></section></div></div>
+<div id="sensorPage" hidden><div class="sensor-hero" id="summaryMetrics"></div><div id="sensorGroups" class="sensor-grid"></div></div>
+</main></div>
+<dialog id="linkDialog"><h2>连接手机</h2><p id="phoneInstructions"></p><a id="phoneUrl"></a><strong class="pair-code" id="phoneCode"></strong><p class="help" id="phoneExpiry">配对码两分钟内有效，可使用一次。</p><button id="dialogClose" class="primary">完成</button></dialog>
+<dialog id="zeroDialog"><h2>将推杆当前位置设为零点？</h2><p>请目视确认推杆已经完全缩回。后续的高度估算会从此处开始。</p><div class="duo"><button id="zeroCancel">取消</button><button id="zeroConfirm" class="primary">确认已缩回</button></div></dialog>
+<dialog id="referenceDialog"><form id="referenceForm"><h2 id="referenceTitle"></h2><label for="referenceValue">当前实测值</label><input id="referenceValue" type="number" step="any" required><div class="duo"><button id="referenceCancel" type="button">取消</button><button type="submit" class="primary">记录实测值</button></div></form></dialog>
+</body></html>

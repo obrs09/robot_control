@@ -1,0 +1,133 @@
+{
+  "limits": [
+    180,
+    105
+  ],
+  "pan_zero_deg": 90,
+  "tilt_center_down_deg": 78.4,
+  "usable_pan_relative_deg": [
+    -90,
+    90
+  ],
+  "operator_tilt_hold": false,
+  "ribbon_tilt_max_deg": 105,
+  "pan_image_px_per_degree": 8.3,
+  "basis": "Remounted IMX708. Signed pitch is an optical estimate relative to the pan plane; positive points down. Pitch increments were observed near forward pan. The previous pan travel is retained. The final two low poses had strongly reduced response and are excluded from tracking.",
+  "tracking_calibration": {
+    "size_px": [
+      1152,
+      648
+    ],
+    "matrix": [
+      [
+        8.3,
+        -0.06
+      ],
+      [
+        0.82,
+        -9.18
+      ]
+    ],
+    "source": "Near-level pan image displacement at center, and median center displacement from five near-level pitch pairs. Divided by the 5-degree servo step.",
+    "pan_pairs": 1,
+    "tilt_pairs": 5
+  },
+  "usable_tilt_servo_deg": [
+    0,
+    105
+  ],
+  "tilt_pitch_map": [
+    [
+      0,
+      -81.3
+    ],
+    [
+      5,
+      -74.5
+    ],
+    [
+      10,
+      -68.2
+    ],
+    [
+      15,
+      -63.7
+    ],
+    [
+      20,
+      -58.1
+    ],
+    [
+      25,
+      -51.4
+    ],
+    [
+      30,
+      -46.4
+    ],
+    [
+      35,
+      -40.6
+    ],
+    [
+      40,
+      -36.1
+    ],
+    [
+      45,
+      -30.7
+    ],
+    [
+      50,
+      -25.4
+    ],
+    [
+      55,
+      -20.9
+    ],
+    [
+      60,
+      -15.6
+    ],
+    [
+      65,
+      -12.3
+    ],
+    [
+      70,
+      -7.4
+    ],
+    [
+      75,
+      -1.9
+    ],
+    [
+      80,
+      0.9
+    ],
+    [
+      85,
+      6.3
+    ],
+    [
+      90,
+      11.6
+    ],
+    [
+      95,
+      17.0
+    ],
+    [
+      100,
+      22.9
+    ],
+    [
+      105,
+      28.3
+    ]
+  ],
+  "usable_pitch_relative_deg": [
+    -81.3,
+    28.3
+  ]
+}

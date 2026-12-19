@@ -1,0 +1,19 @@
+lab5_route_controller:
+  ros__parameters:
+    world_frame: lab5_world
+    enable_motion: false  # can override at launch with allow_motion:=true
+    geometry_verified: false  # set true ONLY after real camera extrinsic is checked
+    tag_map_verified: false   # set true ONLY after BOTH tag world poses are measured
+    require_tag_seen_before_goal: true
+    odom_timeout_s: 0.5
+    vision_timeout_s: 0.40
+    max_vision_position_jump_m: 0.40
+    max_vision_yaw_jump_rad: 0.45
+    linear_gain: 0.7
+    heading_gain: 1.8
+    beta_gain: -0.5
+    turn_gain: 1.3
+    max_linear_speed: 0.13
+    max_angular_speed: 0.40
+    position_tolerance_m: 0.05
+    angle_tolerance_rad: 0.07

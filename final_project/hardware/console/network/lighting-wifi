@@ -1,0 +1,12 @@
+#!/bin/sh
+# Called without privileges: association, seconds since loss, last home attempt.
+# Exit 0 to wait, 10 to try the configured home, 11 to try the field hotspot.
+set -eu
+case "$1" in
+    home|field) exit 0 ;;
+    away) ;;
+    *) exit 1 ;;
+esac
+if [ "$2" -lt 25 ]; then exit 0; fi
+if [ "$3" = failed ]; then exit 11; fi
+exit 10

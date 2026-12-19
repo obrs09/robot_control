@@ -1,0 +1,11 @@
+{
+  "user": "student",
+  "stations": {
+    "A": {"host": "station-a", "ip": "198.51.100.29"},
+    "B": {"host": "station-b", "ip": "198.51.100.27"},
+    "C": {"host": "station-c", "ip": "198.51.100.28"}
+  },
+  "mobile_args": ["--survey"],
+  "done_delay_s": 1.0,
+  "mobile_start_delay_s": 3
+}

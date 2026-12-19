@@ -1,0 +1,11 @@
+# start=false stops an active request; other fields are ignored.
+bool start
+float64 radius_m
+float64 speed_mps
+float64 angle_rad
+# +1 = counterclockwise, -1 = clockwise, viewed from above.
+int8 direction
+---
+bool accepted
+uint64 request_id
+string message

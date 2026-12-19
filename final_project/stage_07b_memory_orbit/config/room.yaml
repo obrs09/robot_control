@@ -1,0 +1,4 @@
+# Survey of the four inside wall faces in metres. Initial map/odom alignment is
+# the marked robot start pose. Neither the tag coordinates nor its height are map inputs.
+x_faces: [-2.70, 7.65]
+y_faces: [-3.85, 4.75]

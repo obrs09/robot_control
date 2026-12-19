@@ -1,0 +1,9 @@
+illumination_target:
+  ros__parameters:
+    use_sim_time: true
+    offset_right_m: 0.15
+    offset_up_m: 0.10
+illumination_beam:
+  ros__parameters:
+    use_sim_time: true
+    half_angle_deg: 5.0

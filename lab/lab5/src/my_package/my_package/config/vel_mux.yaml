@@ -1,0 +1,17 @@
+vel_mux:
+  ros__parameters:
+    # Higher number means higher priority; topic order breaks ties.
+    source_topics:
+      - /obstacle_avoidance/cmd_vel
+      - /feedback/cmd_vel
+      - /teleop/cmd_vel
+    source_priorities: [100, 50, 10]
+    source_timeouts_ms: [250, 350, 600]
+    publish_rate_hz: 20.0
+    # Stop the robot if the sensor-processing node stops or loses bumper data.
+    require_avoidance_heartbeat: true
+    heartbeat_timeout_ms: 350
+    # Conservative initial limits for real-robot testing.
+    max_forward_speed_m_s: 0.15
+    max_turn_speed_rad_s: 0.8
+    allow_reverse: false

@@ -1,0 +1,8 @@
+ufactory_driver:
+  ros__parameters:
+    services:
+      motion_enable: true
+      set_mode: true
+      set_state: true
+      set_position: true
+      set_vacuum_gripper: true

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>树莓派摄像头 · 实时画面</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#101214;color:#f0f2f4;font:16px system-ui,"Microsoft YaHei",sans-serif}
+  main{max-width:1440px;margin:auto;padding:20px clamp(12px,3vw,40px)}header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  h1{font-size:clamp(19px,3vw,26px);margin:0}header{margin-bottom:14px}img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#050606;border-radius:8px;max-height:78vh}
+  footer{margin-top:14px;color:#c4ccd0}button{font:inherit;color:white;background:#26373c;border:1px solid #57707a;border-radius:6px;padding:7px 16px;cursor:pointer}#link{font-variant-numeric:tabular-nums;color:#91e8b5}
+</style>
+<main>
+  <header><h1>IMX708 广角摄像头</h1><span id="link">正在连接…</span></header>
+  <img src="/live.mjpg" alt="树莓派摄像头实时画面">
+  <footer><span id="focus" aria-live="polite">等待对焦</span><button type="button" id="again">重新对焦</button></footer>
+</main>
+<script>
+ const linkText=document.querySelector('#link'),focusText=document.querySelector('#focus'),picture=document.querySelector('img');
+ let previous=-1,lastFrame=Date.now(),retryAt=0;
+ picture.onerror=()=>{retryAt=Date.now()+1000};
+ async function refresh(){
+   try{
+     const s=await (await fetch('/status',{cache:'no-store'})).json();
+     if(s.frame!==previous){previous=s.frame;lastFrame=Date.now()}
+     linkText.textContent=Date.now()-lastFrame>3500?'等待新画面':s.fps+' 帧/秒';
+     focusText.textContent=s.focus+(s.position==null?'':' · 镜头位置 '+s.position);
+     if(retryAt&&Date.now()>=retryAt){retryAt=0;picture.src='/live.mjpg'}
+   }catch{linkText.textContent='连接已断开';retryAt=Date.now()}
+   setTimeout(refresh,900);
+ }
+ document.querySelector('#again').onclick=async()=>{try{await fetch('/focus',{method:'POST'})}catch{linkText.textContent='连接已断开'}};
+ refresh();
+</script>
+</html>

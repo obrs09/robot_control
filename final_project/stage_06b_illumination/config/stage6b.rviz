@@ -1,0 +1,109 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: tag_map
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 20
+    - Class: rviz_default_plugins/RobotModel
+      Name: Lighting Robot
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+        Depth: 1
+      Visual Enabled: true
+      Collision Enabled: false
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Estimated Target
+      Enabled: true
+      Topic:
+        Value: /target/markers
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Lamp Direction
+      Enabled: true
+      Topic:
+        Value: /aim/markers
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Image
+      Name: AprilTag Camera
+      Enabled: true
+      Topic:
+        Value: /tags/debug_image
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        Depth: 1
+      Normalize Range: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Orbit Arc and Path
+      Enabled: true
+      Topic:
+        Value: /orbit/markers
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/LaserScan
+      Name: Lidar Scan
+      Enabled: true
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+      Size (m): 0.035
+      Style: Points
+      Color Transformer: FlatColor
+      Color: 255; 80; 50
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Obstacle Protection
+      Enabled: true
+      Topic:
+        Value: /navigation/markers
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Path
+      Name: Nav2 Planned Path
+      Enabled: true
+      Topic:
+        Value: /nav2_orbit/path
+      Color: 60; 220; 250
+      Line Width: 0.035
+    - Class: rviz_default_plugins/Map
+      Name: Nav2 Costmap
+      Enabled: true
+      Topic:
+        Value: /global_costmap/costmap
+        Durability Policy: Transient Local
+      Alpha: 0.45
+      Color Scheme: costmap
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Illumination Beam and Footprint
+      Enabled: true
+      Topic:
+        Value: /lighting/markers
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 13.0
+      Pitch: 0.4
+      Yaw: 0.8
+      Focal Point: {X: 1.5, Y: 0.0, Z: 0.7}
+Window Geometry:
+  Width: 1000
+  Height: 760

@@ -1,0 +1,225 @@
+"""Load the field, station hardware and calibration from one editable YAML."""
+from copy import deepcopy
+from pathlib import Path
+import ipaddress
+import math
+import re
+
+import numpy as np
+import yaml
+
+from lab6_vacuum.stack import stack_layer
+from .lab5_math import matrix_from_pose
+from .route import Route
+
+
+def default_course(packaged):
+    for name in ('my_route.yaml', 'my_course.yaml'):
+        local = Path.cwd() / name
+        if local.is_file():
+            return local
+    fallback = Path(packaged)
+    installed_field = fallback.with_name('field_route.yaml')
+    return installed_field if installed_field.is_file() else fallback
+
+
+def numbers(seq, size, label):
+    a = np.asarray(seq, dtype=float)
+    if a.shape != (size,) or not np.isfinite(a).all():
+        raise ValueError(f'{label} needs {size} finite numbers')
+    return a
+
+
+def rectangle(seq, label):
+    a = numbers(seq, 4, label)
+    if np.any(a[:2] >= a[2:]):
+        raise ValueError(f'{label} needs xmin < xmax and ymin < ymax')
+    return a
+
+
+def map_pose(xyyaw):
+    x, y, yaw = numbers(xyyaw, 3, 'map pose')
+    return np.array([x, y, math.radians(yaw)])
+
+
+def check_staging(st, name, lo, hi):
+    if not isinstance(st['stage_at_start'], bool):
+        raise ValueError(f'{name}: stage_at_start must be true or false')
+    if not st['stage_at_start']:
+        return
+    base = numbers(st.get('stack_base_m'), 3, f'{name} stack_base_m')
+    gap, height, press = st['stack_release_gap_m'], st['cube_height_m'], st['press_m']
+    if not np.isfinite([gap,height,press]).all() or not (0 <= press < height and 0 <= gap < height):
+        raise ValueError(f'{name}: need a positive cube height and smaller, nonnegative press and release gap')
+    if np.linalg.norm(base[:2]-np.asarray(st['chute_tcp_m'][:2])) <= height:
+        raise ValueError(f'{name}: the stack support must be beside the chute')
+    for level in range(1,5):
+        layer = stack_layer(st,level)
+        for key in ('pick_tcp_m','release_tcp_m'):
+            xyz = np.asarray(layer[key])
+            if np.any(xyz<lo) or np.any(xyz>hi) or xyz[2]+st['approach_dz_m'] >= st['travel_z_m']:
+                raise ValueError(f'{name}: level {level} {key} exceeds workspace or travel clearance')
+
+
+
+class Course:
+    def __init__(self, filename):
+        self.path = Path(filename).expanduser().resolve()
+        self.hardware_dir = self.path.parent
+        self.snapshot = self.path.read_bytes()
+        cfg = yaml.safe_load(self.snapshot)
+        needs_expansion = 'base_course' in cfg or 'field_geometry' in cfg
+        if 'base_course' in cfg:
+            base_path = (self.path.parent / cfg['base_course']).resolve()
+            base = yaml.safe_load(base_path.read_bytes())
+            if 'base_course' in base:
+                raise ValueError('base_course must point to the full hardware/map YAML')
+            unknown = set(cfg) - {'base_course', 'mobile', 'route'}
+            if unknown:
+                raise ValueError(f'Put {sorted(unknown)} in {base_path.name}, which supplies the map and hardware')
+            overlay = cfg.get('mobile', {})
+            mobile = {**base['mobile'], **overlay}
+            if 'field_geometry' in base and 'tag_world_poses' in overlay:
+                mobile['tag_world_poses'] = {**base['mobile'].get('tag_world_poses',{}), **overlay['tag_world_poses']}
+            cfg = {**base, 'mobile': mobile, 'route': cfg['route']}
+            self.hardware_dir = base_path.parent
+        if 'field_geometry' in cfg:
+            geometry_path = self.hardware_dir / cfg.pop('field_geometry')
+            geometry = yaml.safe_load(geometry_path.read_bytes())
+            map_edits = cfg['map']
+            cfg['map'] = {**geometry['map'], **map_edits}
+            if 'walls' in map_edits and 'wall_colors' not in map_edits:
+                cfg['map'].pop('wall_colors',None)
+            aliases = {str(printed):str(frame) for frame,printed in cfg['mobile'].get('tag_ids',{}).items()}
+            nominal = {aliases.get(str(i),str(i)):pose for i,pose in geometry['nominal_tag_world_poses'].items()}
+            cfg['mobile']['model_tag_world_poses'] = nominal
+            # Field measurements override the model one tag at a time, including its printed roll.
+            measured = {str(i): p for i,p in cfg['mobile'].get('tag_world_poses',{}).items()}
+            cfg['mobile']['tag_world_poses'] = {**nominal, **measured}
+            for name,st in cfg['stations'].items():
+                equipment = geometry['stations'][name.upper()]
+                st.setdefault('sim_chute_inlet_xy_m', equipment['estimated_ground_projection_of_inlet_m'])
+                st.setdefault('sim_chute_outlet_xy_m', equipment['estimated_ground_projection_of_outlet_m'])
+        if needs_expansion:
+            self.snapshot = yaml.safe_dump(cfg,sort_keys=False,allow_unicode=True).encode('utf-8')
+        self.map = cfg['map']
+        self.mobile = cfg['mobile']
+        self.start = map_pose(self.map['start'])
+        self.route = Route(cfg['route'],self.start,cfg['stations'],self.mobile) if 'route' in cfg else None
+        self.order = self.route.order if self.route else list(cfg['visit_order'])
+        self.stations = {}
+        if len(self.order) != 3 or set(self.order) != set(cfg['stations']) or len(set(self.order)) != 3:
+            raise ValueError('visit_order must contain each of the three stations once')
+        self.bounds = rectangle(self.map['bounds'], 'map bounds')
+        self.walls = [rectangle(w, 'wall') for w in self.map.get('walls',[])]
+        if 'wall_colors' in self.map and (len(self.map['wall_colors']) != len(self.walls) or
+                not all(isinstance(v,str) and re.fullmatch(r'#[0-9a-fA-F]{6}', v) for v in self.map['wall_colors'])):
+            raise ValueError('map.wall_colors needs one hex colour per wall')
+        self.finish = self.route.finish if self.route else map_pose(self.map['finish'])
+        self.line = np.array([numbers(p, 2, 'finish line') for p in self.map['finish_line']])
+        if self.line.shape != (2, 2) or np.linalg.norm(self.line[1]-self.line[0]) < 1e-5:
+            raise ValueError('finish_line needs two distinct ends')
+        self.finish_clearance = float(self.map.get('finish_clearance_m',0))
+        if not math.isfinite(self.finish_clearance) or self.finish_clearance < 0:
+            raise ValueError('map.finish_clearance_m must be a finite nonnegative distance')
+        direction = self.map.get('finish', self.finish)[:2] if self.finish_clearance else self.finish[:2]
+        self.finish_direction = np.sign(self.finish_side(direction))
+        if self.finish_clearance and self.finish_progress(self.finish[:2]) < self.finish_clearance:
+            raise ValueError('Final pose does not clear the tape in the configured finish direction')
+        if self.mobile['receipt_mode'] not in ('sensor', 'dispatch'):
+            raise ValueError('receipt_mode must be sensor or dispatch')
+        if self.mobile.get('on_unconfirmed','stop') not in ('stop','continue'):
+            raise ValueError('on_unconfirmed must be stop or continue')
+        if self.mobile['localization'] not in ('odom_start', 'odom_tags', 'tf'):
+            raise ValueError('localization must be odom_start, odom_tags or tf')
+        if self.mobile['localization']=='odom_tags' and not self.mobile['tag_world_poses']:
+            raise ValueError('odom_tags requires surveyed tag_world_poses')
+        if self.mobile['localization']=='odom_tags':
+            size = self.mobile.get('tag_size_m',.136)
+            if not math.isfinite(size) or size <= 0:
+                raise ValueError('mobile.tag_size_m must be a positive length in metres')
+            matrix_from_pose(self.mobile['base_from_camera'])
+            for frame, pose in self.mobile['tag_world_poses'].items():
+                matrix_from_pose(numbers(pose,7,f'tag_world_poses[{frame}]'))
+        tag_timeout = self.mobile.get('tag_wait_timeout_s',8.)
+        if not math.isfinite(tag_timeout) or tag_timeout <= 0:
+            raise ValueError('tag_wait_timeout_s must be positive')
+        for key in ('route_xy_tol_m','sim_tag_min_edge_px'):
+            if key in self.mobile and (not math.isfinite(self.mobile[key]) or self.mobile[key] <= 0):
+                raise ValueError(f'mobile.{key} must be positive')
+        positive = ['max_linear_m_s','max_angular_rad_s','dock_xy_tol_m','dock_yaw_tol_deg',
+                    'stationary_s','nav_timeout_s','pick_timeout_s','target_timeout_s','receipt_timeout_s']
+        ips = set()
+        for name in self.order:
+            if not re.fullmatch('[a-z][a-z0-9_]*', name):
+                raise ValueError('station names use lowercase ROS identifiers')
+            st = deepcopy(cfg['arm_defaults'])
+            st.update(cfg['stations'][name])
+            st.setdefault('stage_at_start', False)
+            st.setdefault('stack_release_gap_m', 0.002)
+            # Older course files specified the table tag directly in this YAML.
+            for side in ('left', 'right'):
+                st.setdefault(side + '_tag_params', 'course')
+            if self.route:
+                st['dock_pose'] = self.route.docks[name]
+                if 'dock' in st:
+                    st['sim_fixture_dock_pose'] = map_pose(st['dock'])
+            else:
+                st['dock_pose'] = map_pose(st['dock'])
+            if st['robot_ip']:
+                ip = str(ipaddress.ip_address(st['robot_ip']))
+                if ip in ips:
+                    raise ValueError(f'Duplicate robot IP at station {name}')
+                ips.add(ip)
+            if st['target_mode'] not in ('stereo', 'taught'):
+                raise ValueError(f'{name}: unsupported target_mode')
+            if st['target_mode'] == 'stereo':
+                for key in ('max_reprojection_px', 'stereo_height_tolerance_m', 'tag_size_m'):
+                    if not math.isfinite(st[key]) or st[key] <= 0:
+                        raise ValueError(f'{name}: {key} must be positive and finite')
+                if not 0 <= st['dark_threshold'] <= 255:
+                    raise ValueError(f'{name}: dark_threshold must be in [0, 255]')
+            lo = numbers(st['workspace_min_m'], 3, 'workspace min')
+            hi = numbers(st['workspace_max_m'], 3, 'workspace max')
+            release = numbers(st['chute_tcp_m'], 3, 'chute TCP')
+            if np.any(lo >= hi) or np.any(release < lo) or np.any(release > hi):
+                raise ValueError(f'{name}: invalid workspace or chute TCP outside workspace')
+            if st['travel_z_m'] <= release[2] + st['approach_dz_m'] or st['travel_z_m'] > hi[2]:
+                raise ValueError(f'{name}: travel height must clear the chute approach and fit workspace')
+            region = rectangle(st['pick_region_m'], 'pick region')
+            check_staging(st, name, lo, hi)
+            slots = np.array([numbers(slot, 3, 'slot') for slot in st['slots_m']])
+            if slots.shape != (4, 3) or np.any(slots[:,:2] < region[:2]) or np.any(slots[:,:2] > region[2:]):
+                raise ValueError(f'{name}: four slots must be inside pick_region_m')
+            if st['stage_at_start'] and any(np.linalg.norm(xy-st['stack_base_m'][:2]) <= st['cube_height_m']
+                                            for xy in slots[:, :2]):
+                raise ValueError(f'{name}: source slots must leave the stack support clear')
+            if not np.isclose(np.linalg.norm(numbers(st['base_from_tag_quat_xyzw'], 4, 'tag quaternion')), 1, atol=.01):
+                raise ValueError(f'{name}: invalid tag quaternion')
+            numbers(st['base_from_tag_xyz_m'], 3, 'tag origin')
+            numbers(st['tcp_rpy_rad'], 3, 'TCP orientation')
+            self.stations[name] = st
+        values = [self.map['resolution_m'], self.map['clearance_m']] + [self.mobile[k] for k in positive]
+        if not all(math.isfinite(float(x)) and x > 0 for x in values):
+            raise ValueError('map dimensions, tolerances, speeds and timeouts must be positive')
+        if self.finish_side(self.finish[:2]) == 0:
+            raise ValueError('place the finish target beyond the finish line')
+        if self.route:
+            self.route.validate_field(self)
+
+    def finish_side(self, xy):
+        edge = self.line[1]-self.line[0]
+        delta = xy-self.line[0]
+        return float(edge[0]*delta[1] - edge[1]*delta[0])
+
+    def crossed(self, before, after):
+        a, b = self.finish_side(before), self.finish_side(after)
+        if a*b > 0 or abs(b-a) < 1e-10 or b*self.finish_side(self.finish[:2]) <= 0:
+            return False
+        hit = before + (after-before) * (-a/(b-a))
+        along = self.line[1]-self.line[0]
+        t = np.dot(hit-self.line[0], along)/np.dot(along,along)
+        return 0 <= t <= 1
+
+    def finish_progress(self, xy):
+        return self.finish_direction*self.finish_side(xy) / np.linalg.norm(self.line[1]-self.line[0])

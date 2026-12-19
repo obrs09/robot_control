@@ -1,0 +1,13 @@
+# Joint angles q1 through q6, in radians, before the fixed D-H offsets.
+float64[6] joint_angles
+---
+bool success
+string message
+# Translation in metres, expressed in the robot base frame.
+float64 x
+float64 y
+float64 z
+# Fixed-axis roll, pitch, yaw in radians (R = Rz(yaw) Ry(pitch) Rx(roll)).
+float64 roll
+float64 pitch
+float64 yaw

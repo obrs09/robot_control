@@ -1,0 +1,11 @@
+mount:
+  # Optical entrance relative to base_link, in metres and radians (ROS pitch).
+  x: 0.24
+  y: 0.0
+  z: 0.13
+  pitch: -0.2792526803190927  # 16 degrees up
+camera:
+  width: 640
+  height: 480
+  horizontal_fov: 1.30
+  rate: 10

@@ -1,0 +1,24 @@
+version: 1
+repeats: 3
+defaults:
+  radius: 2.0
+  speed: 0.15
+  angle: 60.0
+  direction: 1
+  timeout: 235.0
+  min_clearance: 0.15
+  max_front_deg: 44.0
+  max_beam_deg: 12.0
+cases:
+  - {name: clear_default, kind: clear}
+  - {name: clear_slow, kind: clear, speed: 0.10, angle: 30.0}
+  - {name: clear_radius, kind: clear, radius: 2.5, angle: 40.0}
+  - {name: static_obstacle, kind: static, obstacle_angle: 0.0}
+  - {name: shifted_obstacle, kind: static, obstacle_angle: 8.0}
+  - {name: dynamic_obstacle, kind: dynamic, obstacle_angle: 5.0}
+  - {name: lift_detour, kind: lift, obstacle_angle: 0.0, lift: 0.25}
+  - {name: blocked_sector, kind: blocked}
+  - {name: tag_loss, kind: tag_loss, angle: 30.0}
+  - {name: scan_loss, kind: scan_loss, angle: 30.0}
+  - {name: manual_takeover, kind: takeover, angle: 30.0}
+  - {name: emergency_stop, kind: emergency, angle: 30.0}

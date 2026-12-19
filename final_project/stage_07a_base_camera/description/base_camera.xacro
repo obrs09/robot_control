@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:property name="base_camera_cfg" value="${xacro.load_yaml('../config/base_camera.yaml')}"/>
+  <xacro:property name="mount7a" value="${base_camera_cfg['mount']}"/>
+  <xacro:property name="sensor7a" value="${base_camera_cfg['camera']}"/>
+  <link name="base_camera_link">
+    <xacro:box_inertial mass="0.03" x="0.04" y="0.05" z="0.03" xyz="-0.02 0 0"/>
+    <visual><origin xyz="-0.02 0 0"/><geometry><box size="0.04 0.05 0.03"/></geometry>
+      <material name="base_camera_case"><color rgba="0.14 0.19 0.20 1"/></material></visual>
+  </link>
+  <joint name="base_camera_mount" type="fixed">
+    <parent link="base_link"/><child link="base_camera_link"/>
+    <origin xyz="${mount7a['x']} ${mount7a['y']} ${mount7a['z']}" rpy="0 ${mount7a['pitch']} 0"/>
+  </joint>
+  <link name="base_camera_optical_frame"/>
+  <joint name="base_camera_optical_joint" type="fixed"><parent link="base_camera_link"/>
+    <child link="base_camera_optical_frame"/><origin rpy="${-pi/2} 0 ${-pi/2}"/></joint>
+  <gazebo reference="base_camera_mount"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+  <gazebo reference="base_camera_link">
+    <sensor name="chassis_camera" type="camera">
+      <always_on>true</always_on><update_rate>${sensor7a['rate']}</update_rate>
+      <topic>/base_camera/image_raw</topic>
+      <camera><horizontal_fov>${sensor7a['horizontal_fov']}</horizontal_fov>
+        <image><width>${sensor7a['width']}</width><height>${sensor7a['height']}</height><format>R8G8B8</format></image>
+        <clip><near>0.05</near><far>30</far></clip>
+      </camera>
+    </sensor>
+  </gazebo>
+</robot>

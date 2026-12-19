@@ -1,0 +1,37 @@
+---
+transforms:
+- header:
+    stamp:
+      sec: 1794670403
+      nanosec: 778507883
+    frame_id: camera
+  child_frame_id: '1'
+  transform:
+    translation:
+      x: 0.00953437262547715
+      y: 0.08354180872698566
+      z: 1.0426911153348088
+    rotation:
+      x: -0.9977767793992057
+      y: -0.004908758265058608
+      z: 0.06517116189739644
+      w: 0.013043091695886501
+---
+transforms:
+- header:
+    stamp:
+      sec: 1794670403
+      nanosec: 982229925
+    frame_id: camera
+  child_frame_id: '1'
+  transform:
+    translation:
+      x: 0.009538004321776712
+      y: 0.08353385408609604
+      z: 1.0430456195066773
+    rotation:
+      x: -0.997840113449009
+      y: -0.004956842832688171
+      z: 0.06391987504963917
+      w: 0.014310390450279901
+

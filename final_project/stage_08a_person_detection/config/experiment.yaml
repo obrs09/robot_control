@@ -1,0 +1,7 @@
+# Marked centre for a fixed, repeatable camera-view experiment, in the 7B room.
+center_xy: [2.55, 0.35]
+radius_m: 2.35
+speed_mps: 0.19
+framing_height_m: 0.95
+turn_rate_rps: 0.25
+match_iou: 0.50

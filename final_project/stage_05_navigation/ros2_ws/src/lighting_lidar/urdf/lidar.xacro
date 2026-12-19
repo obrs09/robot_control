@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Idealized coaxial scanner. Own-body visuals use mask 4, while this
+       scanner sees mask 8 (1 and 2 are rendering-library reserved bits).
+       External visuals retain the default all-bits mask.
+       This models an unobstructed scan plane; real mounting needs validation. -->
+  <xacro:macro name="lidar_self_visual" params="link">
+    <gazebo reference="${link}"><visual><visibility_flags>4</visibility_flags></visual></gazebo>
+  </xacro:macro>
+  <xacro:lidar_self_visual link="base_link"/>
+  <xacro:lidar_self_visual link="mast_link"/>
+  <xacro:lidar_self_visual link="lift_link"/>
+  <xacro:lidar_self_visual link="lidar_link"/>
+  <link name="lidar_link">
+    <inertial><mass value="0.05"/><inertia ixx="0.00005" iyy="0.00005" izz="0.00009" ixy="0" ixz="0" iyz="0"/></inertial>
+    <visual><origin xyz="0 0 -0.02"/><geometry><cylinder radius="0.06" length="0.035"/></geometry>
+      <material name="lidar_red"><color rgba="0.75 0.12 0.08 1"/></material></visual>
+  </link>
+  <joint name="lidar_mount" type="fixed"><parent link="base_link"/><child link="lidar_link"/><origin xyz="0 0 0.16"/></joint>
+  <gazebo reference="lidar_link"><preserveFixedJoint>true</preserveFixedJoint>
+    <sensor name="lidar_sensor" type="gpu_lidar">
+      <always_on>true</always_on><update_rate>15</update_rate><topic>/lidar/scan</topic>
+      <lidar>
+        <visibility_mask>8</visibility_mask>
+        <scan>
+          <horizontal><samples>720</samples><resolution>1</resolution><min_angle>-${pi}</min_angle><max_angle>${pi}</max_angle></horizontal>
+          <vertical><samples>1</samples><resolution>1</resolution><min_angle>0</min_angle><max_angle>0</max_angle></vertical>
+        </scan>
+        <range><min>0.10</min><max>8.0</max><resolution>0.01</resolution></range>
+      </lidar>
+    </sensor>
+  </gazebo>
+</robot>

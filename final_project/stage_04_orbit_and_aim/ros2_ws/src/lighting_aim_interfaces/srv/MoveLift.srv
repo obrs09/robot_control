@@ -1,0 +1,8 @@
+# Change lift height while automatic pan/tilt aim remains enabled.
+float64 lift_m
+float64 duration_sec
+---
+bool accepted
+uint64 request_id
+float64 duration_sec
+string message

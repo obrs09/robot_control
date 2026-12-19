@@ -1,0 +1,46 @@
+terminal 1:
+ssh pi@robot.example.invalid
+
+
+source /opt/ros/humble/setup.bash
+source ~/create_ws/install/setup.bash
+
+export ROS_DOMAIN_ID=0
+export ROS_LOCALHOST_ONLY=0
+
+ros2 launch create_bringup create_2.launch
+
+terminal 2:
+
+cd ~/Desktop/student
+
+source /opt/ros/humble/setup.bash
+source install/setup.bash
+
+export ROS_DOMAIN_ID=0
+export ROS_LOCALHOST_ONLY=0
+
+
+Bumper + Keyboard + Lab 3:
+
+ros2 launch my_package lab4_system.launch.py avoidance_mode:=bumper use_feedback:=true use_teleop:=true
+
+Light + Keyboard + Lab 3:
+
+ros2 launch my_package lab4_system.launch.py avoidance_mode:=light use_feedback:=true use_teleop:=true
+
+bumper+keyboard:
+
+ros2 launch my_package lab4_system.launch.py avoidance_mode:=bumper use_feedback:=false use_teleop:=true
+
+light sensor + keyboard:
+
+ros2 launch my_package lab4_system.launch.py avoidance_mode:=light use_feedback:=false use_teleop:=true
+
+lab3 + light sensor:
+
+ros2 launch my_package lab4_system.launch.py avoidance_mode:=light use_feedback:=true use_teleop:=false
+
+lab3 + bumper:
+
+ros2 launch my_package lab4_system.launch.py avoidance_mode:=bumper use_feedback:=true use_teleop:=false

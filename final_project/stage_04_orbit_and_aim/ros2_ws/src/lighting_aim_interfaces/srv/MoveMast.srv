@@ -1,0 +1,13 @@
+bool set_lift
+bool set_pan
+bool set_tilt
+float64 lift_m
+float64 pan_rad
+float64 tilt_rad
+float64 duration_sec
+---
+bool accepted
+uint64 request_id
+float64 duration_sec
+string message
+
